@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<w>
+ <wheel x="262" y="134" width="500" height="500" stretch="1">
+  <base x="0" y="0" width="500" height="500" stretch="1">
+   <texture>ui_qaw_wheel_bg</texture>
+  </base>
+  <title x="153" y="139" width="194" height="29">
+   <text font="letterica25" align="c" vert_align="c" r="220" g="237" b="216"/>
+  </title>
+  <page x="182" y="167" width="136" height="23">
+   <text font="letterica16" align="c" vert_align="c" r="139" g="211" b="155"/>
+  </page>
+  <preview x="208" y="190" width="84" height="84" stretch="1"/>
+  <detail x="154" y="275" width="192" height="41">
+   <text font="letterica16" complex_mode="1" align="c" vert_align="c" r="238" g="247" b="236"/>
+  </detail>
+  <state x="151" y="321" width="198" height="27">
+   <text font="letterica16" complex_mode="1" align="c" vert_align="c" r="171" g="218" b="178"/>
+  </state>
+  <card x="0" y="0" width="110" height="90" stretch="1">
+   <hover x="0" y="0" width="110" height="90" stretch="1">
+    <texture>ui_qaw_opt_hover</texture>
+   </hover>
+   <icon x="25" y="2" width="60" height="60" stretch="1"/>
+   <label x="1" y="64" width="108" height="20">
+    <text font="letterica16" align="c" vert_align="c" r="242" g="247" b="239"/>
+   </label>
+   <num x="5" y="3" width="21" height="22">
+    <text font="letterica16" align="c" vert_align="c" r="159" g="222" b="170"/>
+   </num>
+  </card>
+ </wheel>
+ <footer x="182" y="642" width="660" height="37">
+  <text font="letterica16" align="c" vert_align="c" r="224" g="234" b="222"/>
+ </footer>
+</w>

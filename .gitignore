@@ -1,0 +1,4 @@
+*.tmp
+*.7z
+*.log
+gamedata/meshes/actors/raylink_vian157_c75/cache/o_*.ogf

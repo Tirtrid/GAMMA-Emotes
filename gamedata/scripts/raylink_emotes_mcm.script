@@ -1,0 +1,6 @@
+-- GAMMA MCM discovers *.script with on_mcm_load. Own only the key setting.
+function on_mcm_load()
+    return {id="raylinkemotes",sh=true,gr={
+        {id="wheel_key",type="key_bind",val=2,def=DIK_keys and DIK_keys.DIK_NUMPAD8 or 72},
+    }}
+end

@@ -1,0 +1,528 @@
+-- RayLink native actor v5 staging: exact outfit geometry, native instrument controller.
+-- No spawn, no proxy, no DLL. The path of the actual actor's visual changes temporarily.
+local api=rawget(_G,"coop")
+local ORIGINAL="actors\\stalker_soldier\\stalker_soldier_3.ogf"
+local EVENT="raylink_vian_native75"
+local HEARTBEAT, PENDING, REMOTE_TIMEOUT, ACK_TIMEOUT=1500,3000,5000,4500
+local SERIAL_WRAP, ACK_WINDOW=2147483646,2200
+local STAGE={intro=1,loop=2,walk=3}
+local rows=raylink_emotes_imported.catalog()
+local byid={}
+for _,d in ipairs(rows) do byid[d.id]=d end
+local active,pending=nil,nil
+local remote,seen={},{}
+local context=nil
+local serial=0
+local registered=false
+local function prop(fn,...) if raylink_emotes_props then local f=raylink_emotes_props[fn];if type(f)=="function" then pcall(f,...) end end end
+local hold_at=0
+local held=false
+local save_until=0
+local function safe(f,...)
+    if type(f)~="function" then return nil end
+    local ok,a,b=pcall(f,...)
+    if ok then return a,b end
+end
+local function call(o,k,...)
+    if not o then return nil end
+    local args={n=select("#",...),...}
+    return safe(function() return o[k](o,unpack(args,1,args.n)) end)
+end
+local function now() return safe(time_global) or 0 end
+local function actor() return db and db.actor end
+local function log(s)
+    if type(printf)=="function" then printf("[RayLinkNativeV75] %s",s) end
+end
+local function notice(s)
+    log(s)
+    if actor_menu and type(actor_menu.set_msg)=="function" then safe(actor_menu.set_msg,1,s,4) end
+end
+local function norm(v)
+    if type(v)~="string" then return "" end
+    v=v:lower():gsub("/","\\")
+    if not v:match("%.ogf$") then v=v..".ogf" end
+    return v
+end
+local function model(a) return norm(call(a,"get_visual_name")) end
+local function registry()
+    local r=raylink_emotes_outfits
+    return type(r)=="table" and r or nil
+end
+local function registered_original(v)
+    local r=registry()
+    local o=r and safe(r.original_of,v)
+    if type(o)=="string" and #o>0 then return norm(o) end
+    if v:match("^actors\\raylink_vian157\\loop_soldier3_%d%d%d%.ogf$")
+       or v:match("^actors\\raylink_vian157\\traverse_%d%d%d%.ogf$")
+       or v:match("^actors\\raylink_vian157\\walk_any_%d%d%d%.ogf$") then return ORIGINAL end
+end
+local function resolved(d,v)
+    if not d or v=="" then return nil end
+    local orig=registered_original(v) or v
+    local r=registry()
+    local rr=r and safe(r.resolve,orig,d.id)
+    if type(rr)~="table" then
+        if orig~=ORIGINAL then return nil end
+        rr={variant=d.variant,marker=d.marker,walk_variant=d.walk_variant,walk_marker=d.walk_marker}
+    end
+    if type(rr.variant)~="string" or type(rr.marker)~="string" or type(rr.walk_variant)~="string" or type(rr.walk_marker)~="string" then return nil end
+    local x={}
+    for k,vv in pairs(d) do x[k]=vv end
+    x.original=orig;x.variant=rr.variant;x.marker=rr.marker;x.walk_variant=rr.walk_variant;x.walk_marker=rr.walk_marker
+    return x
+end
+local function position(a)
+    local p=call(a,"position")
+    if p then return {x=p.x,y=p.y,z=p.z} end
+end
+local function distance2(a,b)
+    if not a or not b then return math.huge end
+    return (a.x-b.x)^2+(a.y-b.y)^2+(a.z-b.z)^2
+end
+local function live() return api and safe(api.is_active)==true and safe(api.is_live)==true end
+local function self_id() return safe(api and api.self_id) end
+local function world_host() return api and self_id()==0 and safe(api.is_world_server)==true end
+local function scope()
+    if not live() then return nil end
+    local e=safe(api.world_epoch)
+    local m=level and safe(level.name)
+    if type(e)~="number" or e<0 or e>4294967295 or math.floor(e)~=e then return nil end
+    if type(m)~="string" or #m>64 or not m:match("^[%w_%-]+$") then return nil end
+    return tostring(e).."|"..m
+end
+local function generation(peer)
+    local n=safe(api.join_generation,peer)
+    if type(n)~="number" or n<1 or n>2147483646 or n~=math.floor(n) then return nil end
+    return n
+end
+local function compare(sn,old)
+    local d=(sn-old)%SERIAL_WRAP
+    if d==0 then return 0 end
+    return d<SERIAL_WRAP/2 and 1 or -1
+end
+local function peer_avatar(peer)
+    local id=safe(api.avatar_of,peer)
+    if type(id)~="number" or id==0 then return end
+    return level and safe(level.object_by_id,id)
+end
+local function available(id)
+    local a=actor()
+    if not live() or not a or call(a,"alive")~=true then return false end
+    return resolved(byid[id],model(a))~=nil
+end
+local function suspend()
+    if world_host() and api.autosave and type(api.autosave.suspend)=="function" then
+        local ok=safe(api.autosave.suspend,true)
+        if ok==true then held=true;hold_at=now();return true end
+    end
+    return false
+end
+local function refresh_hold()
+    if not world_host() then return end
+    local need=active~=nil or now()<save_until
+    for _,s in pairs(remote) do if s.authorized then need=true;break end end
+    if need then
+        if not held or now()-hold_at>=250 then suspend() end
+    else
+        -- b73 uses one global renewable Pause, also used by Restore. Releasing it
+        -- here would cancel another subsystem's hold. Just stop renewing ours.
+        held=false;hold_at=0
+    end
+end
+local function play_audio(path,p,looping)
+    if not path or path=="" then return nil end
+    local snd=safe(function() return sound_object(path) end)
+    if not snd then return nil end
+    local played=pcall(function()
+        local flag=(sound_object.mono3d or 0)+(looping and (sound_object.looped or 1) or 0)
+        -- nil object prevents native automatic one-shot relay; each peer owns a cancellable handle.
+        snd:play_at_pos(nil,vector():set(p.x,p.y+0.6,p.z),0,flag)
+        snd.min_distance=1.5;snd.max_distance=36;snd.volume=0.78
+    end)
+    if not played then call(snd,"stop");return nil end
+    return snd
+end
+local function stop_audio(s)
+    if s and s.sound then
+        -- Silence first, then hard-stop; do not rely on Lua GC or deferred fade.
+        local sound=s.sound;s.sound=nil
+        safe(function() sound.volume=0 end)
+        call(sound,"stop")
+    end
+end
+local function send(cmd,s,id,to,g,tag,beat)
+    local site=tag or scope()
+    if not site then return false end
+    return safe(api and api.send_event,EVENT,string.format("%s|%d|%d|%d|%d|%s",cmd,s,id,g or 0,beat or 0,site),to==nil and -1 or to)
+end
+local function publish(s,cmd)
+    s.beat=(s.beat or 0)+1
+    if s.gen~=0 then
+        local sent=s.sent
+        if not sent then sent={};s.sent=sent end
+        sent[s.beat-4]=nil
+        sent[s.beat]=now()
+    end
+    return send(cmd,s.serial,s.dance.id,nil,s.gen,s.site,s.beat)
+end
+local function cancel_pending(quiet)
+    local p=pending
+    pending=nil
+    if p and not quiet and live() then send("stop",p.serial,p.dance.id,0,0,p.site) end
+end
+local function restore_original(a)
+    if not a then return true end
+    local orig=registered_original(model(a))
+    if orig then
+        call(a,"set_visual_name",orig,false)
+        return model(a)==orig
+    end
+    return true
+end
+local function stop(reason,quiet)
+    cancel_pending(quiet)
+    local s=active
+    if not s then return end
+    active=nil
+    stop_audio(s)
+    prop("stop","local")
+    if not s.moving then safe(api.instrument,0,0,0,0) end
+    local a=actor()
+    if a and call(a,"id")==s.actor_id then
+        if model(a)==norm(s.visual) then restore_original(a) end
+        if s.camera_previous~=nil and level and safe(level.get_active_cam)==1 then safe(level.set_active_cam,s.camera_previous) end
+    end
+    if not quiet and live() then send("stop",s.serial,s.dance.id,nil,s.gen,s.site) end
+    if world_host() then save_until=now()+2000 end
+    refresh_hold()
+    log("Stopped: "..tostring(reason))
+end
+local function begin_phase(s,phase,first)
+    local d=s.dance
+    if not s.moving then
+        local kind=phase=="intro" and 2 or 1
+        local dur=phase=="intro" and d.intro_ms or d.loop_ms
+        local mode=kind==1 and d.long and 2 or 1
+        local ok=safe(api.instrument,kind,mode,mode==2 and 28 or 0,mode==2 and dur or 0)
+        if ok~=true then return false end
+        s.next_cycle=now()+dur-35
+    else s.next_cycle=nil end
+    if first or s.phase~=phase then
+        stop_audio(s)
+        s.phase=phase
+        s.sound=play_audio(phase=="intro" and d.intro_sound or d.loop_sound,position(actor()),phase=="loop")
+        publish(s,s.moving and "walk" or phase)
+        s.next_beat=now()+HEARTBEAT
+    end
+    return true
+end
+local function prepare(d)
+    local r=registry()
+    return not r or not r.prepare or safe(r.prepare,d.original,d.id)==true
+end
+local function begin(d,sn,gen,site)
+    local a=actor()
+    if active then stop("new choice") end
+    if not available(d.id) or not a or model(a)~=d.original then return false end
+    if call(a,"active_slot")~=0 or call(a,"active_detector") then notice("Holster weapon and detector.");return false end
+    local p=position(a)
+    local map=level and safe(level.name)
+    if not p or not map or site~=scope() then return false end
+    if not prepare(d) then notice("Could not prepare the outfit animation.");return false end
+    if not game or safe(game.motion_exists,d.variant,d.marker)~=true then notice("Animation library missing.");return false end
+    if world_host() and not suspend() then notice("Cannot pause autosaves safely.");return false end
+    call(a,"set_visual_name",d.variant,false)
+    if model(a)~=norm(d.variant) then restore_original(a);refresh_hold();notice("Animation bank not loaded.");return false end
+    local cam=safe(level.get_active_cam)
+    local previous=nil
+    -- ACTOR_DEFS: 0 first eye, 1 chase/look-at, 2 orbital/free look.
+    if cam==0 or cam==2 then
+        safe(level.set_active_cam,1)
+        if safe(level.get_active_cam)~=1 then restore_original(a);refresh_hold();return false end
+        previous=cam
+    end
+    active={actor_id=call(a,"id"),dance=d,serial=sn,gen=gen,site=site,ack_at=now(),origin=p,map=map,camera_previous=previous,moving=d.traversal==true,visual=d.variant}
+    local phase=not d.traversal and d.intro_ms>0 and "intro" or "loop"
+    if not begin_phase(active,phase,true) then stop("native rejected");notice("Native animation rejected: stand still.");return false end
+    if (cam==0 or cam==1 or cam==2) and safe(level.get_active_cam)~=1 then
+        safe(level.set_active_cam,1)
+    end
+    prop("start","local",d.id,a)
+    log("Started #"..d.id.." "..d.title.." on actual actor; continuous.")
+    return true
+end
+local function choose(id)
+    local d=byid[id]
+    if not d or not available(id) then return end
+    if active then stop("new choice") end
+    if not available(id) then return end
+    d=resolved(byid[id],model(actor()))
+    if not d then return end
+    local site=scope()
+    if not site then return end
+    cancel_pending()
+    serial=(serial%SERIAL_WRAP)+1
+    if world_host() then begin(d,serial,0,site)
+    else
+        pending={dance=d,serial=serial,site=site,expires=now()+PENDING,retry=now()+900}
+        if send("request",serial,id,0,0,site)~=true then cancel_pending(true);notice("Could not request dance from host.") end
+    end
+end
+local function release_remote(peer)
+    local s=remote[peer]
+    if s then
+        stop_audio(s);prop("stop","remote:"..tostring(peer));remote[peer]=nil
+        if s.authorized and world_host() then save_until=now()+2000 end
+    end
+    refresh_hold()
+end
+-- Reliable events and replicated visuals use different queues. Keep a
+-- high-water record and do not resurrect stopped or earlier phases.
+local function watermark(peer,sn,id,g)
+    local w=seen[peer]
+    if w and g<w.gen then return nil end
+    if w and g==w.gen then
+        local order=compare(sn,w.serial)
+        if order<0 or (order==0 and w.id~=id) then return nil end
+        if order==0 then return w end
+    end
+    w={serial=sn,id=id,gen=g,rank=0}
+    seen[peer]=w
+    return w
+end
+local function event(payload,peer)
+    if not live() or type(payload)~="string" or #payload>116 or type(peer)~="number"
+        or peer==self_id() or safe(api.is_player_peer,peer)~=true then return end
+    local cmd,sn,id,g,beat,site=payload:match("^(%a+)|(%d+)|(%d+)|(%d+)|(%d+)|(%d+|[%w_%-]+)$")
+    sn,id,g,beat=tonumber(sn),tonumber(id),tonumber(g),tonumber(beat)
+    if not cmd or not sn or sn<1 or sn>SERIAL_WRAP or not g or g>SERIAL_WRAP
+        or not beat or beat>SERIAL_WRAP or not byid[id] or site~=scope() or (context and site~=context) then return end
+    if ((STAGE[cmd]~=nil or cmd=="ack") ~= (beat>0)) then return end
+    local d=byid[id]
+    local host=world_host()
+    if cmd=="request" then
+        if not host or peer==0 or g~=0 then return end
+        local av=peer_avatar(peer)
+        local gen=generation(peer)
+        if not gen or not av or call(av,"alive")~=true then return end
+        d=resolved(d,model(av));if not d then return end
+        local old=remote[peer]
+        local w=watermark(peer,sn,id,gen)
+        if not w or w.stopped then return end
+        if old and old.gen==gen and old.serial==sn and old.dance.id==id then
+            if now()<old.expires then send("permit",sn,id,peer,gen,site) end
+            return
+        end
+        if w.rank~=0 or not prepare(d) or not suspend() then return end
+        if old then release_remote(peer) end
+        remote[peer]={authorized=true,dance=d,serial=sn,gen=gen,expires=now()+REMOTE_TIMEOUT,
+            requested=true,avatar_id=call(av,"id")}
+        send("permit",sn,id,peer,gen,site)
+        return
+    elseif cmd=="permit" then
+        if host or peer~=0 or g==0 or not pending then return end
+        local p=pending
+        if p.serial~=sn or p.dance.id~=id or p.site~=site or now()>=p.expires then return end
+        d=p.dance;pending=nil
+        if not begin(d,sn,g,site) then send("stop",sn,id,0,g,site) end
+        return
+    elseif cmd=="ack" then
+        local s=active
+        local t=now()
+        local sent=s and s.sent and s.sent[beat]
+        if not host and peer==0 and s and s.serial==sn and s.dance.id==id and s.gen==g and s.site==site
+            and sent and t>=sent and t-sent<=ACK_WINDOW and beat>(s.ack_beat or 0) then
+            s.ack_at=t;s.ack_beat=beat;s.sent[beat]=nil
+        end
+        return
+    end
+    local old=remote[peer]
+    local av=peer_avatar(peer)
+    if host then
+        if not old or not old.authorized or old.serial~=sn or old.dance.id~=id
+            or generation(peer)~=old.gen or (cmd~="stop" and now()>=old.expires)
+            or (g~=old.gen and not (cmd=="stop" and g==0 and old.requested)) then return end
+        g=old.gen
+    elseif (peer==0 and g~=0) or (peer~=0 and g==0) then return end
+    if cmd=="stop" then
+        local w=watermark(peer,sn,id,g)
+        if not w then return end
+        w.stopped=true
+        if old and (g>old.gen or (g==old.gen and compare(sn,old.serial)>=0)) then release_remote(peer) end
+        return
+    end
+    d=(old and old.gen==g and old.serial==sn and old.dance.id==id and old.dance) or (av and resolved(d,model(av)))
+    if not d then return end
+    local rank=STAGE[cmd]
+    if not rank or (cmd=="intro" and (d.traversal or d.intro_ms<=0))
+        or (cmd=="walk" and not d.walk_variant) or not av or call(av,"alive")~=true then return end
+    local w=watermark(peer,sn,id,g)
+    if not w or w.stopped or rank<w.rank or beat<=(w.beat or 0) then return end
+    w.rank=rank;w.beat=beat
+    local moving=cmd=="walk" or d.traversal==true
+    local phase=cmd=="intro" and "intro" or "loop"
+    if not prepare(d) then return end
+    local visual=moving and d.walk_variant or d.variant
+    if old and old.gen==g and old.serial==sn and not old.requested and old.dance.id==id then
+        old.expires=now()+REMOTE_TIMEOUT
+        if old.phase~=phase then
+            stop_audio(old);prop("stop","remote:"..tostring(peer))
+            old.phase=phase;old.started=false;old.wait=now()+3000
+        end
+        if old.visual~=visual then old.visual=visual;old.wait=now()+3000 end
+        old.moving=moving
+    else
+        if old then stop_audio(old);prop("stop","remote:"..tostring(peer)) end
+        remote[peer]={authorized=host,dance=d,serial=sn,gen=g,phase=phase,visual=visual,moving=moving,
+            expires=now()+REMOTE_TIMEOUT,wait=now()+3000,started=false,avatar_id=call(av,"id")}
+    end
+    if host then send("ack",sn,id,peer,g,site,beat) end
+    refresh_hold()
+end
+local function bind_pressed(k)
+    local b=key_bindings and key_bindings[k]
+    local dik=b and safe(bind_to_dik,b)
+    local v=dik and safe(key_state,dik)
+    return v==true or v==1
+end
+local function traversal_cancel(d)
+    if bind_pressed("kCROUCH") or bind_pressed("kSPRINT_TOGGLE") then return true end
+    return d.traversal==true and (bind_pressed("kBACK") or bind_pressed("kL_STRAFE") or bind_pressed("kR_STRAFE"))
+end
+local function moving_key(d)
+    return bind_pressed("kFWD") or (not d.traversal and
+        (bind_pressed("kBACK") or bind_pressed("kL_STRAFE") or bind_pressed("kR_STRAFE")))
+end
+local function try_walk(s,a)
+    local d=s.dance
+    if s.moving then return true end
+    if not d.walk_variant or not game or safe(game.motion_exists,d.walk_variant,d.walk_marker)~=true then return false end
+    safe(api.instrument,0,0,0,0)
+    if model(a)~=norm(d.walk_variant) then call(a,"set_visual_name",d.walk_variant,false) end
+    if model(a)~=norm(d.walk_variant) then return false end
+    s.visual=d.walk_variant;s.moving=true;s.next_cycle=nil
+    if s.phase=="intro" then
+        if not begin_phase(s,"loop",false) then return false end
+    else
+        publish(s,"walk");s.next_beat=now()+HEARTBEAT
+    end
+    log("Forward movement enabled for #"..d.id)
+    return true
+end
+local function update()
+    local a=actor();local t=now()
+    local site=scope()
+    if context~=site then
+        stop("session/map changed")
+        for peer in pairs(remote) do release_remote(peer) end
+        seen={}
+        context=site
+        safe(raylink_emotes_wheel.close)
+    end
+    if pending then
+        if not site or t>=pending.expires then
+            cancel_pending();notice("Host did not permit dance.")
+        elseif t>=pending.retry then
+            send("request",pending.serial,pending.dance.id,0,0,pending.site);pending.retry=t+900
+        end
+    end
+    if active then
+        local s=active
+        local space=DIK_keys and DIK_keys.DIK_SPACE or 57
+        local jump=key_bindings and key_bindings.kJUMP and safe(bind_to_dik,key_bindings.kJUMP)
+        local sk=safe(key_state,space);local jk=jump and safe(key_state,jump)
+        if sk==1 or sk==true or jk==1 or jk==true then stop("jump")
+        elseif s.gen~=0 and t-s.ack_at>=ACK_TIMEOUT then stop("host confirmation expired")
+        elseif not live() or not a or call(a,"alive")~=true or call(a,"id")~=s.actor_id
+          or model(a)~=norm(s.visual) or safe(level.name)~=s.map
+          or call(a,"active_slot")~=0 or call(a,"active_detector")
+          or traversal_cancel(s.dance) then stop("state changed")
+        else
+            if not s.moving and moving_key(s.dance) then
+                if not try_walk(s,a) then stop("walk bank rejected") end
+            elseif not s.moving and distance2(position(a),s.origin)>.09 then stop("state changed") end
+            if active==s and s.next_cycle and t>=s.next_cycle then
+                if not begin_phase(s,"loop",false) then stop("native rejected loop") end
+            end
+            if active==s then
+                if t>=s.next_beat then publish(s,s.moving and "walk" or s.phase);s.next_beat=t+HEARTBEAT end
+                local p=position(a)
+                if s.sound and p then safe(function() s.sound.position=vector():set(p.x,p.y+.6,p.z) end) end
+                prop("update","local",a)
+            end
+        end
+    elseif a and registered_original(model(a)) then
+        -- Recovery if a session was interrupted. Mod must remain installed until ordinary visual restored.
+        if world_host() then suspend();save_until=t+2000 end
+        restore_original(a)
+    end
+    for peer,s in pairs(remote) do
+        local av=peer_avatar(peer)
+        if not site or t>=s.expires or not av or call(av,"id")~=s.avatar_id or call(av,"alive")~=true
+            or (s.authorized and generation(peer)~=s.gen) then release_remote(peer)
+        elseif not s.requested then
+            -- Native replication may present a different original outfit after the Lua event.
+            -- Adopt only the registry entry matching this same emote and actual observed visual.
+            local actual=model(av)
+            local candidate=resolved(byid[s.dance.id],actual)
+            if candidate and candidate.original~=s.dance.original
+                and (actual==norm(candidate.variant) or actual==norm(candidate.walk_variant)) then
+                s.dance=candidate
+                s.visual=s.moving and candidate.walk_variant or candidate.variant
+                s.wait=t+3000;s.bad_visual_at=nil
+                if s.started then prop("stop","remote:"..tostring(peer));prop("start","remote:"..tostring(peer),s.dance.id,av) end
+            end
+            if not s.started then
+                if av and call(av,"alive")==true and model(av)==norm(s.visual) then
+                    local p=position(av)
+                    if p then s.sound=play_audio(s.phase=="intro" and s.dance.intro_sound or s.dance.loop_sound,p,s.phase=="loop");s.started=true;s.origin=p;prop("start","remote:"..tostring(peer),s.dance.id,av) end
+                elseif t>=s.wait then release_remote(peer) end
+            elseif not av or call(av,"alive")~=true then release_remote(peer)
+            else
+                if s.dance.walk_variant and norm(s.dance.walk_variant)~=norm(s.dance.variant)
+                    and model(av)==norm(s.dance.walk_variant) then
+                    s.moving=true;s.visual=s.dance.walk_variant
+                end
+                local mismatch=model(av)~=norm(s.visual)
+                if mismatch then s.bad_visual_at=s.bad_visual_at or t else s.bad_visual_at=nil end
+                if (s.bad_visual_at and t-s.bad_visual_at>=600) or
+                    (not s.moving and distance2(position(av),s.origin)>.09) then release_remote(peer)
+                else
+                local p=position(av)
+                if s.sound and p then safe(function() s.sound.position=vector():set(p.x,p.y+.6,p.z) end) end
+                prop("update","remote:"..tostring(peer),av)
+                end
+            end
+        end
+    end
+    refresh_hold()
+end
+local function key(dik)
+    local wheel=raylink_emotes_wheel
+    if wheel.is_stop_key(dik) or (DIK_keys and dik==DIK_keys.DIK_ESCAPE) then stop("key");return end
+    if dik==wheel.wheel_key() then
+        if not live() then notice("A live RayLink co-op session is required.");return end
+        wheel.toggle(rows,{select=choose,available=available,stop=function() stop("wheel") end})
+    end
+end
+local function cleanup()
+    stop("world transition")
+    for p in pairs(remote) do release_remote(p) end
+    save_until=0
+    -- Local renewal ends, engine's shared pause expires naturally.
+    held=false;hold_at=0
+    for _,w in pairs(seen) do w.stopped=true end
+    prop("clear")
+    safe(raylink_emotes_wheel.close)
+end
+function on_game_start()
+    if registered or not api or type(RegisterScriptCallback)~="function" then return end
+    registered=true
+    RegisterScriptCallback("on_key_press",key)
+    RegisterScriptCallback("actor_on_update",update)
+    RegisterScriptCallback("actor_on_net_destroy",cleanup)
+    RegisterScriptCallback("on_before_level_changing",cleanup)
+    if coop_main and type(coop_main.add_event_handler)=="function" then coop_main.add_event_handler(EVENT,event) end
+    context=scope()
+    log("Native V7 co-op: acknowledged visual lease and ordered audio phases.")
+end

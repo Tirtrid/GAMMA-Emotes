@@ -1,0 +1,260 @@
+-- RayLink Emotes: illustrated 157-entry wheel. Presentation only.
+-- Caller owns eligibility, authoritative playback, networking and game callbacks.
+local ID, XML, NAMESPACE = "UIRayLinkEmotes157Wheel", "ui_raylink_emotes_wheel.xml", "raylink_emotes_wheel"
+local FIRST, COUNT, PAGE_SIZE, PAGES = 5, 157, 8, 20
+local HALF_W, HALF_H = 55, 45
+local selected_page, gui = 1, nil
+
+local function safe(f,...)
+    if type(f)~="function" then return nil end
+    local ok,a=pcall(f,...)
+    if ok then return a end
+end
+local function tr(key,fallback)
+    local s=game and safe(game.translate_string,key)
+    return type(s)=="string" and s~=key and s or fallback
+end
+local function current_time()
+    return safe(time_global) or 0
+end
+local function integer(x,min,max)
+    return type(x)=="number" and x>=min and x<=max and x==math.floor(x)
+end
+
+function is_stop_key(dik,bind)
+    local keys=DIK_keys or {}
+    if dik==nil then return false end
+    if dik==(keys.DIK_SPACE or 57) then return true end
+    local jump=key_bindings and key_bindings.kJUMP
+    return jump~=nil and (bind or safe(dik_to_bind,dik))==jump
+end
+
+function wheel_key()
+    local keys=DIK_keys or {}
+    local k=ui_mcm and safe(ui_mcm.get,"raylinkemotes/wheel_key")
+    if integer(k,1,300) and not is_stop_key(k) and k~=keys.DIK_ESCAPE
+        and k~=keys.DIK_PRIOR and k~=keys.DIK_PGUP and k~=keys.DIK_NEXT and k~=keys.DIK_PGDN then
+        local reserved=false
+        for i=1,PAGE_SIZE do if k==(keys["DIK_"..i] or i+1) then reserved=true end end
+        if not reserved then return k end
+    end
+    return keys.DIK_NUMPAD8 or 72
+end
+
+local function catalog(rows)
+    if type(rows)~="table" then return nil end
+    local out,n={},0
+    for i,e in pairs(rows) do
+        if not integer(i,1,COUNT) or type(e)~="table" or e.id~=FIRST+i-1
+            or type(e.title)~="string" or #e.title<1 or #e.title>120 or not e.title:find("%S")
+            or e.title:find("[%z\1-\31\127]") or not integer(e.duration_ms,1,120000) then return nil end
+        out[i]={id=e.id,title=e.title:gsub("%%","?"),duration_ms=e.duration_ms}
+        n=n+1
+    end
+    if n==COUNT then return out end
+end
+
+local function icon(id)
+    return string.format("raylink_emotes\\icons\\vian_%03d",id)
+end
+local function short_title(s)
+    if #s<=16 then return s end
+    local i=16
+    while i>1 and s:byte(i+1) and s:byte(i+1)>=128 and s:byte(i+1)<=191 do i=i-1 end
+    return s:sub(1,i).."..."
+end
+local function tint_texture(widget,alpha)
+    if type(GetARGB)=="function" then widget:SetTextureColor(GetARGB(alpha,255,255,255)) end
+end
+
+class "UIRayLinkEmotes157Wheel" (CUIScriptWnd)
+
+function UIRayLinkEmotes157Wheel:__init(entries,handlers)
+    super()
+    self:SetWndRect(Frect():set(0,0,1024,768))
+    self:SetAutoDelete(true)
+    self:AllowMovement(false)
+    self.entries,self.handlers,self.cells=entries,handlers,{}
+    self.page=selected_page
+    self.xml=CScriptXmlInit()
+    self.xml:ParseFile(XML)
+    self.panel=self.xml:InitStatic("wheel",self)
+    self.xml:InitStatic("wheel:base",self.panel)
+    self.title=self.xml:InitTextWnd("wheel:title",self.panel)
+    self.page_text=self.xml:InitTextWnd("wheel:page",self.panel)
+    self.preview=self.xml:InitStatic("wheel:preview",self.panel)
+    self.detail=self.xml:InitTextWnd("wheel:detail",self.panel)
+    self.state_text=self.xml:InitTextWnd("wheel:state",self.panel)
+    self.footer=self.xml:InitTextWnd("footer",self)
+    self.footer:SetText(tr("st_raylink_emotes_wheel_help","Wheel / PgUp / PgDn: pages  |  Click / 1-8: dance  |  Space: stop  |  Esc: close"))
+    self.title:SetText(tr("st_raylink_emotes_wheel_title","VI EMOTES"))
+    for i=1,PAGE_SIZE do
+        local card=self.xml:InitStatic("wheel:card",self.panel)
+        local hover=self.xml:InitStatic("wheel:card:hover",card)
+        local image=self.xml:InitStatic("wheel:card:icon",card)
+        local txt=self.xml:InitTextWnd("wheel:card:label",card)
+        local num=self.xml:InitTextWnd("wheel:card:num",card)
+        local angle=-math.pi/2+(i-1)*math.pi/4
+        local cx,cy=250+math.cos(angle)*167,250+math.sin(angle)*167
+        card:SetWndPos(vector2():set(cx-HALF_W,cy-HALF_H))
+        num:SetText(tostring(i))
+        self.cells[i]={card=card,hover=hover,image=image,txt=txt,cx=cx,cy=cy}
+    end
+    self:Refresh()
+end
+
+function UIRayLinkEmotes157Wheel:Allowed(id)
+    return self.handlers.available==nil or safe(self.handlers.available,id)==true
+end
+function UIRayLinkEmotes157Wheel:Refresh()
+    self.page=((self.page-1)%PAGES)+1
+    selected_page=self.page
+    self.hovered=nil
+    self.preview:Show(false)
+    self.detail:SetText("")
+    self.page_text:SetText(string.format("%02d / %02d",self.page,PAGES))
+    local shown,usable=0,0
+    for i,cell in ipairs(self.cells) do
+        local e=self.entries[(self.page-1)*PAGE_SIZE+i]
+        cell.enabled=e~=nil and self:Allowed(e.id)
+        cell.hover:Show(false)
+        cell.card:Show(e~=nil)
+        cell.image:Show(e~=nil)
+        if e then
+            shown=shown+1
+            if cell.enabled then usable=usable+1 end
+            cell.image:InitTexture(icon(e.id))
+            tint_texture(cell.image,cell.enabled and 255 or 95)
+            cell.txt:SetText(short_title(e.title))
+            if type(GetARGB)=="function" then
+                local gray=cell.enabled and 242 or 150
+                cell.txt:SetTextColor(GetARGB(255,gray,gray,gray))
+            end
+        end
+    end
+    self.summary=string.format(tr("st_raylink_emotes_wheel_current","Ready on page: %d / %d"),usable,shown)
+    self.state_text:SetText(self.summary)
+end
+function UIRayLinkEmotes157Wheel:UpdateHover()
+    local p=GetCursorPosition()
+    local panel=self.panel:GetWndPos()
+    local x,y=p.x-panel.x,p.y-panel.y
+    local h
+    for i,c in ipairs(self.cells) do
+        if self.entries[(self.page-1)*PAGE_SIZE+i]
+            and math.abs(x-c.cx)<=HALF_W and math.abs(y-c.cy)<=HALF_H then h=i; break end
+    end
+    if self.hovered==h then return end
+    if self.hovered then self.cells[self.hovered].hover:Show(false) end
+    self.hovered=h
+    local e=h and self.entries[(self.page-1)*PAGE_SIZE+h]
+    self.preview:Show(e~=nil)
+    if e then
+        self.cells[h].hover:Show(true)
+        self.preview:InitTexture(icon(e.id))
+        self.detail:SetText(e.title)
+        if not self:Allowed(e.id) then
+            self.state_text:SetText(tr("st_raylink_emotes_wheel_locked","Unavailable for this character."))
+        else
+            self.state_text:SetText(string.format("#%03d  |  %.1fs",e.id-FIRST+1,e.duration_ms/1000))
+        end
+    else
+        self.detail:SetText("")
+        self.state_text:SetText(self.summary)
+    end
+end
+function UIRayLinkEmotes157Wheel:Update()
+    CUIScriptWnd.Update(self)
+    self:UpdateHover()
+end
+function UIRayLinkEmotes157Wheel:DoSelect(i)
+    local e=i and self.entries[(self.page-1)*PAGE_SIZE+i]
+    if not e then return end
+    if not self:Allowed(e.id) then
+        self.state_text:SetText(tr("st_raylink_emotes_wheel_locked","Unavailable for this character."))
+        return
+    end
+    local callback=self.handlers.select
+    close()
+    safe(callback,e.id)
+end
+function UIRayLinkEmotes157Wheel:OnKeyboard(dik,event)
+    local keys=DIK_keys or {}
+    if event~=ui_events.WINDOW_KEY_PRESSED then return CUIScriptWnd.OnKeyboard(self,dik,event) end
+    if is_stop_key(dik) then
+        local callback=self.handlers.stop
+        close(); safe(callback); return true
+    elseif dik==keys.DIK_ESCAPE or dik==keys.MOUSE_2 then
+        close(); return true
+    elseif dik==wheel_key() then
+        if current_time()>=self.opened+150 then close() end
+        return true
+    elseif dik==keys.DIK_PGUP or dik==keys.DIK_PRIOR then
+        self.page=self.page-1; self:Refresh(); return true
+    elseif dik==keys.DIK_PGDN or dik==keys.DIK_NEXT then
+        self.page=self.page+1; self:Refresh(); return true
+    end
+    for i=1,PAGE_SIZE do
+        if dik==(keys["DIK_"..i] or i+1) then self:DoSelect(i); return true end
+    end
+    return CUIScriptWnd.OnKeyboard(self,dik,event)
+end
+function UIRayLinkEmotes157Wheel:OnMouse(x,y,action)
+    if action==ui_events.WINDOW_MOUSE_WHEEL_UP then
+        self.page=self.page-1; self:Refresh(); return true
+    elseif action==ui_events.WINDOW_MOUSE_WHEEL_DOWN then
+        self.page=self.page+1; self:Refresh(); return true
+    elseif action==ui_events.WINDOW_LBUTTON_DOWN then
+        self:UpdateHover(); self:DoSelect(self.hovered); return true
+    elseif action==ui_events.WINDOW_RBUTTON_DOWN then
+        close(); return true
+    end
+    return CUIScriptWnd.OnMouse(self,x,y,action)
+end
+
+function close()
+    local w=gui
+    if not w then return false end
+    gui=nil
+    if w:IsShown() then w:HideDialog() end
+    w:Show(false)
+    safe(Unregister_UI,ID)
+    return true
+end
+function is_open()
+    if not gui then return false end
+    if gui:IsShown() then return true end
+    close()
+    return false
+end
+
+-- Call from the gameplay controller after it has verified a supported session.
+-- rows: canonical ordered 157-element [{id=5..161,title=...,duration_ms=...}].
+-- handler.select(id) is called only after closing the dialog, once per valid selection.
+-- Available callbacks are pure queries, must return true to enable; optional stop() handles Space.
+function open(rows,handlers)
+    if is_open() then return true end
+    if safe(Check_UI) then return false,"dialog_open" end
+    if type(handlers)~="table" or type(handlers.select)~="function"
+        or (handlers.available~=nil and type(handlers.available)~="function") then return false,"handlers_invalid" end
+    local entries=catalog(rows)
+    if not entries then return false,"catalog_invalid" end
+    local ok,w=pcall(function() return UIRayLinkEmotes157Wheel(entries,handlers) end)
+    if not ok then
+        if type(printf)=="function" then printf("[RayLinkEmotesWheel] Cannot open: %.250s",tostring(w)) end
+        return false,"ui_error"
+    end
+    w.opened=current_time()
+    gui=w
+    w:ShowDialog(true)
+    safe(Register_UI,ID,NAMESPACE)
+    return true
+end
+
+function toggle(rows,handlers)
+    if is_open() then
+        if current_time()>=gui.opened+150 then close() end
+        return true
+    end
+    return open(rows,handlers)
+end

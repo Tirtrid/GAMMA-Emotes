@@ -1,0 +1,821 @@
+local compact={
+ ["4d589ff38280"]={758975,3660439043,"9c01c72d8ec6"},
+ ["a5bf06ba9080"]={409198,3527022153,"d9c8e87b3498"},
+ ["9eb3414fff1f"]={410189,3847397511,"d9c8e87b3498"},
+ ["66378bc0c626"]={447715,1334596980,"d9c8e87b3498"},
+ ["3d1baf425374"]={410189,3208704085,"d9c8e87b3498"},
+ ["942e8d391165"]={356517,3155343972,"d9c8e87b3498"},
+ ["afedc1867494"]={535846,326667085,"d9c8e87b3498"},
+ ["4aed2aeddb76"]={409200,3672000491,"d9c8e87b3498"},
+ ["2c9ac94b5fe1"]={423757,108224691,"d9c8e87b3498"},
+ ["35555d20cefa"]={415294,2259786508,"edcbaaa716ef"},
+ ["0d2690cd5053"]={408518,3810211053,"9c01c72d8ec6"},
+ ["54dc94e3a072"]={396596,340998607,"d9c8e87b3498"},
+ ["1366baf1559d"]={353307,1505759909,"d9c8e87b3498"},
+ ["1799ef904a1f"]={323811,2957096203,"9c01c72d8ec6"},
+ ["d3faa1aa3dd2"]={407646,569404132,"d9c8e87b3498"},
+ ["1d632d47275c"]={425035,3886079539,"9c01c72d8ec6"},
+ ["6afe41900bfd"]={325681,622731248,"d9c8e87b3498"},
+ ["8526032246c9"]={716706,3913776759,"9c01c72d8ec6"},
+ ["debe5b897de8"]={1102354,3178765716,"d9c8e87b3498"},
+ ["52feacd60970"]={325681,909540094,"d9c8e87b3498"},
+ ["530ffc240244"]={353717,219641913,"d9c8e87b3498"},
+ ["a110652304cb"]={406364,1688136745,"d9c8e87b3498"},
+ ["06438846ab96"]={323794,3057428121,"9c01c72d8ec6"},
+ ["35c1212b3fcc"]={312262,2537888207,"edcbaaa716ef"},
+ ["2e1b16191a84"]={1159694,3561307619,"d9c8e87b3498"},
+ ["d5097facaa97"]={609305,721906107,"d9c8e87b3498"},
+ ["34f8fe90512b"]={325681,3395857612,"d9c8e87b3498"},
+ ["0e4e7ece5db8"]={353717,2710817236,"d9c8e87b3498"},
+ ["66012e99dbb5"]={452182,903099963,"d9c8e87b3498"},
+ ["84873f62dec3"]={501985,3712400478,"edcbaaa716ef"},
+ ["2c9ecb7f11f3"]={660257,3485073966,"d9c8e87b3498"},
+ ["c2b265d65b16"]={372832,882604636,"d9c8e87b3498"},
+ ["9d91d9f32dc7"]={312262,2410170882,"edcbaaa716ef"},
+ ["5adc54b71d75"]={839546,2062761489,"d9c8e87b3498"},
+ ["e026663853de"]={487572,1484130114,"d9c8e87b3498"},
+ ["ebf01cdb7e00"]={415279,2730154140,"edcbaaa716ef"},
+ ["b7f023c70961"]={421372,2170976598,"d9c8e87b3498"},
+ ["b7d6d2c6efc0"]={617980,162632812,"d9c8e87b3498"},
+ ["ec5737a1aeab"]={393181,1889661517,"d9c8e87b3498"},
+ ["218513f8f8f9"]={393191,3455390687,"d9c8e87b3498"},
+ ["0f62e8b235f8"]={1108282,3498152290,"edcbaaa716ef"},
+ ["4a004d449dc2"]={1108282,3074479274,"edcbaaa716ef"},
+ ["fccf44c7fefa"]={1339792,3447640608,"d9c8e87b3498"},
+ ["8bf2b0d33cc8"]={1104461,2263685472,"d9c8e87b3498"},
+ ["65d647aad19c"]={324602,1247022021,"d9c8e87b3498"},
+ ["0f755e52760e"]={324602,3443631585,"d9c8e87b3498"},
+ ["6e6311770d46"]={324602,2957852669,"d9c8e87b3498"},
+ ["693b92fdc64d"]={324602,1586491340,"d9c8e87b3498"},
+ ["96882123218a"]={519630,3847451719,"d9c8e87b3498"},
+ ["94c4e2627ee6"]={609777,389961516,"d9c8e87b3498"},
+ ["56bf0bed8ef2"]={498770,1637921666,"9c01c72d8ec6"},
+ ["9c63a1e43709"]={425026,198658101,"9c01c72d8ec6"},
+ ["88a8185c818e"]={716704,2462081561,"9c01c72d8ec6"},
+ ["e2ebebf27fc0"]={1175744,2622688178,"d9c8e87b3498"},
+ ["5bf114c6a814"]={325676,1774525587,"d9c8e87b3498"},
+ ["208ef8d11fea"]={1159706,3914057453,"d9c8e87b3498"},
+ ["c0159b0106fa"]={324602,3432805824,"d9c8e87b3498"},
+ ["b7561746c492"]={609305,4222675553,"d9c8e87b3498"},
+ ["3bc11efee6e8"]={519626,1726237160,"d9c8e87b3498"},
+ ["6422a54c1bff"]={995416,3068489243,"d9c8e87b3498"},
+ ["89de985f8a80"]={353724,949698957,"d9c8e87b3498"},
+ ["e2a15049250d"]={372837,2844943404,"d9c8e87b3498"},
+ ["8371bd768e89"]={415294,246338596,"edcbaaa716ef"},
+ ["ec1af5155247"]={839549,4155312048,"d9c8e87b3498"},
+ ["91898ab4b1f5"]={487575,1213442660,"d9c8e87b3498"},
+ ["6c7c220a4d26"]={421381,69137056,"d9c8e87b3498"},
+ ["b398d019e99b"]={824598,3913290590,"edcbaaa716ef"},
+ ["dfbcd5942964"]={312265,1510591886,"edcbaaa716ef"},
+ ["18983e7a0fc2"]={632428,3207913799,"d9c8e87b3498"},
+ ["db27d165d309"]={403276,3585129570,"edcbaaa716ef"},
+ ["4bf1aa67d51a"]={423755,2297766163,"d9c8e87b3498"},
+ ["32b30e7bfa08"]={353728,2337819100,"d9c8e87b3498"},
+ ["c2ef56de77e0"]={398139,2490090019,"d9c8e87b3498"},
+ ["4d366b382d25"]={409197,3578288423,"d9c8e87b3498"},
+ ["3a045e7ea012"]={487573,2538432475,"d9c8e87b3498"},
+ ["bcad0f243750"]={758849,3806951117,"9c01c72d8ec6"},
+ ["559e1c1f9dd6"]={500654,4195789525,"9c01c72d8ec6"},
+ ["dbe83642069d"]={716704,2679142047,"9c01c72d8ec6"},
+ ["77bca5ababcb"]={409196,2000270036,"d9c8e87b3498"},
+ ["60c51e439527"]={409196,2051200805,"d9c8e87b3498"},
+ ["a48ec1570d49"]={409196,2123631498,"d9c8e87b3498"},
+ ["bbc833c81674"]={839555,1200799879,"d9c8e87b3498"},
+ ["9953edb0d76c"]={461377,3132592813,"d9c8e87b3498"},
+ ["1b0b6a55a634"]={1159702,3290452990,"d9c8e87b3498"},
+ ["a80d9e6b0958"]={356517,1742439884,"d9c8e87b3498"},
+ ["353cbfc9113e"]={497670,1656254018,"d9c8e87b3498"},
+ ["17e24f576fc2"]={324608,1762178660,"d9c8e87b3498"},
+ ["6ee7c4e9dbb7"]={325685,3627627861,"d9c8e87b3498"},
+ ["d5a5cd212a33"]={529295,271130173,"9c01c72d8ec6"},
+ ["348d8b6d97e1"]={491365,731710223,"9c01c72d8ec6"},
+ ["484183fe78b7"]={409196,3433562680,"d9c8e87b3498"},
+ ["d945b41391c2"]={409196,3251857353,"d9c8e87b3498"},
+ ["e443c6f50495"]={409196,3305487206,"d9c8e87b3498"},
+ ["0b84052c7357"]={839546,3865798474,"d9c8e87b3498"},
+ ["92e67a54400e"]={1159704,758640000,"d9c8e87b3498"},
+ ["c3b94d386f5d"]={409196,2196262741,"d9c8e87b3498"},
+ ["0cc553e1e540"]={372820,3983401172,"d9c8e87b3498"},
+ ["b8940d41bc51"]={839546,3498920584,"d9c8e87b3498"},
+ ["8734ededc17b"]={1085876,1405541342,"9c01c72d8ec6"},
+ ["b0b0b3f151ba"]={455393,769333718,"edcbaaa716ef"},
+ ["263a39da7334"]={582168,2491650526,"edcbaaa716ef"},
+ ["314af674d7c7"]={905673,711401576,"d9c8e87b3498"},
+ ["237ec6f493c8"]={393184,2513826554,"d9c8e87b3498"},
+ ["97aa9ab9bade"]={532758,803220553,"edcbaaa716ef"},
+ ["fa504e82f5e8"]={1097083,1472441454,"d9c8e87b3498"},
+ ["4393b49f2ffd"]={716396,2575006777,"d9c8e87b3498"},
+ ["c97730745fc6"]={1207564,3862950282,"d9c8e87b3498"},
+ ["bffdc266d7c3"]={1207568,1081231401,"d9c8e87b3498"},
+ ["82c97e1eeadc"]={1206503,2566862081,"d9c8e87b3498"},
+ ["857dd0b3b27f"]={1379392,136459833,"d9c8e87b3498"},
+ ["6ffb8cae83bc"]={407640,3044765200,"d9c8e87b3498"},
+ ["0cfa0d6b807c"]={407644,677530593,"d9c8e87b3498"},
+ ["a5a5d8754610"]={353717,1060880874,"d9c8e87b3498"},
+ ["63809a2545b7"]={461375,1951211828,"d9c8e87b3498"},
+ ["f6f685862dda"]={323788,2290495781,"9c01c72d8ec6"},
+ ["9bab7f3f024f"]={682785,165113449,"d9c8e87b3498"},
+ ["0b62e0f38756"]={398140,1576800858,"d9c8e87b3498"},
+ ["f40d90243b94"]={325680,2134912917,"d9c8e87b3498"},
+ ["468bf928ff8f"]={325680,1731011127,"d9c8e87b3498"},
+ ["f6346b3b08c1"]={324602,1860125499,"d9c8e87b3498"},
+ ["0cd1cf631b36"]={324602,2047125298,"d9c8e87b3498"},
+ ["e83c6f46c9ad"]={716703,35877398,"9c01c72d8ec6"},
+ ["13a94b6dc931"]={372831,118970208,"d9c8e87b3498"},
+ ["eaef65ef4813"]={324603,540471240,"d9c8e87b3498"},
+ ["56f78df6b9fa"]={1159701,2312228602,"d9c8e87b3498"},
+ ["aaa0b38d252a"]={325690,1440453376,"d9c8e87b3498"},
+ ["4ca37bae1659"]={353725,3669499359,"d9c8e87b3498"},
+ ["afb60b331f21"]={839550,4227128981,"d9c8e87b3498"},
+ ["ac11d821ba99"]={487576,2619645163,"d9c8e87b3498"},
+ ["45959097ba48"]={325689,2567375442,"d9c8e87b3498"},
+ ["a219c040fba4"]={588883,3841300032,"d9c8e87b3498"},
+ ["76267cb1f5d7"]={699750,3467667099,"edcbaaa716ef"},
+ ["f34f6468f9a6"]={300382,3386577209,"edcbaaa716ef"},
+ ["9b2a402ef6ae"]={475884,2156746072,"d9c8e87b3498"},
+ ["fe08dcbc8976"]={459349,4293453980,"d9c8e87b3498"},
+ ["1b59eb5ea13f"]={487575,3850540205,"d9c8e87b3498"},
+ ["a7b7e5f809e8"]={463449,4137483725,"d9c8e87b3498"},
+ ["5a1db776d72f"]={628801,1413397503,"d9c8e87b3498"},
+ ["5930d3d4b01e"]={630630,9973372,"d9c8e87b3498"},
+ ["c800f8f660af"]={602397,913489227,"d9c8e87b3498"},
+ ["8fa8b72913f5"]={839549,3563067865,"d9c8e87b3498"},
+ ["d46bbc3d4852"]={987269,435228073,"d9c8e87b3498"},
+ ["6d47796365ca"]={685886,4024216970,"d9c8e87b3498"},
+ ["735fee97df57"]={355547,2145600789,"d9c8e87b3498"},
+ ["04bac8c692eb"]={607089,2385731652,"d9c8e87b3498"},
+ ["ea55b4234426"]={431115,1721355205,"d9c8e87b3498"},
+ ["63436b832ce3"]={312265,2725820311,"edcbaaa716ef"},
+ ["43a8c9496af2"]={405253,3966203881,"d9c8e87b3498"},
+ ["f8e1ce3afafa"]={373872,264632846,"9c01c72d8ec6"},
+ ["aa21c5bffc92"]={372829,1483888164,"d9c8e87b3498"},
+ ["42d25f64f1e4"]={323795,3377786603,"9c01c72d8ec6"},
+ ["8bc511a99263"]={325684,3213480707,"d9c8e87b3498"},
+ ["ce1d019fd584"]={325679,3329861584,"d9c8e87b3498"},
+ ["28176f502e60"]={343557,3615009300,"edcbaaa716ef"},
+ ["1d25b19d3773"]={324602,3544896006,"d9c8e87b3498"},
+ ["2e7d4984bb78"]={716706,1218187407,"9c01c72d8ec6"},
+ ["c14adb92d939"]={585811,1637073369,"d9c8e87b3498"},
+ ["de9a2ee531e2"]={487575,3381196090,"d9c8e87b3498"},
+ ["287a49dd8852"]={405253,42854533,"d9c8e87b3498"},
+ ["806e3fb1eefa"]={353724,2555158461,"d9c8e87b3498"},
+ ["a90dc3f33a72"]={471858,1415686511,"9c01c72d8ec6"},
+ ["903878ae90b3"]={353724,840527779,"d9c8e87b3498"},
+ ["ea92a7b94713"]={461377,1664340113,"d9c8e87b3498"},
+ ["dca7a6beed01"]={353724,276394431,"d9c8e87b3498"},
+ ["2e2ba8d92aaa"]={353724,1033438936,"d9c8e87b3498"},
+ ["5e8cb3c315aa"]={323795,1407790117,"9c01c72d8ec6"},
+ ["29304b61a2ad"]={353724,2194360650,"d9c8e87b3498"},
+ ["ac5009ae76e8"]={492443,3617189805,"d9c8e87b3498"},
+ ["db5d43b74f19"]={324602,483051124,"d9c8e87b3498"},
+ ["9bf13e783486"]={839549,979264201,"d9c8e87b3498"},
+ ["7334f82e128f"]={491133,3278652446,"d9c8e87b3498"},
+ ["f5e583ed302e"]={356517,2182173118,"d9c8e87b3498"},
+ ["e1052a16038c"]={405253,1363973528,"d9c8e87b3498"},
+ ["b01e8d9bb3eb"]={353724,3239042977,"d9c8e87b3498"},
+ ["346e2ade8df2"]={399090,3746912274,"d9c8e87b3498"},
+ ["3a0d7f66f0e6"]={324602,2399439961,"d9c8e87b3498"},
+ ["010199e3a4b4"]={839549,213405451,"d9c8e87b3498"},
+ ["ef4ab216ea3e"]={1087157,3103559045,"d9c8e87b3498"},
+ ["fc6d81190bac"]={521413,1036226290,"d9c8e87b3498"},
+ ["5fdb82dd6779"]={325685,3391708405,"d9c8e87b3498"},
+ ["47ffbaf6a2dc"]={472626,3404007840,"d9c8e87b3498"},
+ ["222a078c0a96"]={325685,1750402039,"d9c8e87b3498"},
+ ["1f3c2502325c"]={446713,2440302445,"d9c8e87b3498"},
+ ["fae5d9b0b3a3"]={475485,3655903689,"d9c8e87b3498"},
+ ["87e381716301"]={364853,1325136697,"d9c8e87b3498"},
+ ["7caefecbef53"]={398140,521113226,"d9c8e87b3498"},
+ ["fb53e046802a"]={325679,1083220040,"d9c8e87b3498"},
+ ["258771777ac0"]={839549,2262477256,"d9c8e87b3498"},
+ ["ee467fbd76ba"]={716716,713332570,"9c01c72d8ec6"},
+ ["f5afb04bde88"]={839549,2963151844,"d9c8e87b3498"},
+ ["46a730fc2206"]={811913,1974673267,"d9c8e87b3498"},
+ ["abd74f6e43e5"]={324603,2102398767,"d9c8e87b3498"},
+ ["f170269fef3c"]={392024,2824851495,"edcbaaa716ef"},
+ ["2889d1a1839b"]={1159697,1180009642,"d9c8e87b3498"},
+ ["07178d6e90ea"]={415294,4256518600,"edcbaaa716ef"},
+ ["12ad8316bd37"]={312265,694734242,"edcbaaa716ef"},
+ ["4c8a81e5cfb0"]={300382,2221916362,"edcbaaa716ef"},
+ ["eeb4d7db1efa"]={501988,1756781647,"edcbaaa716ef"},
+ ["9f6a77966d25"]={484446,3161155832,"d9c8e87b3498"},
+ ["1f1051694034"]={598617,271195276,"d9c8e87b3498"},
+ ["5e8a94c40025"]={1269543,3685583851,"d9c8e87b3498"},
+ ["628fdcec8553"]={559370,2542930609,"d9c8e87b3498"},
+ ["06fec7d44d57"]={251786,2069816627,"a3bcb0acd870"},
+ ["3767ec8af480"]={251788,102554224,"a3bcb0acd870"},
+ ["71a9b89ee4a4"]={251788,2677899046,"a3bcb0acd870"},
+ ["f3f9b6bc51fb"]={251788,2045128694,"a3bcb0acd870"},
+ ["5096a156985a"]={251788,3767807673,"a3bcb0acd870"},
+ ["3f8c518d3587"]={251788,1079949411,"a3bcb0acd870"},
+ ["abd931a1f98a"]={391714,698023546,"e6347ba0fa87"},
+}
+-- Deterministic generated registry. Unsupported visuals return nil.
+local models={
+ ["actors\\oa_ee\\stalker_ghillie.ogf"]="4d589ff38280",
+ ["actors\\stalker_bandit\\stalker_band_2_mask.ogf"]="a5bf06ba9080",
+ ["actors\\stalker_bandit\\stalker_bandit1b.ogf"]="9eb3414fff1f",
+ ["actors\\stalker_bandit\\stalker_bandit4b.ogf"]="66378bc0c626",
+ ["actors\\stalker_bandit\\stalker_bandit_1.ogf"]="3d1baf425374",
+ ["actors\\stalker_bandit\\stalker_bandit_2a.ogf"]="942e8d391165",
+ ["actors\\stalker_bandit\\stalker_bandit_2a_gp5.ogf"]="afedc1867494",
+ ["actors\\stalker_bandit\\stalker_bandit_3.ogf"]="4aed2aeddb76",
+ ["actors\\stalker_bandit\\stalker_bandit_3_mask.ogf"]="2c9ac94b5fe1",
+ ["actors\\stalker_bandit\\stalker_bandit_5_gasmask.ogf"]="35555d20cefa",
+ ["actors\\stalker_bandit\\stalker_bandit_a.ogf"]="0d2690cd5053",
+ ["actors\\stalker_bandit\\stalker_bandit_seva1.ogf"]="54dc94e3a072",
+ ["actors\\stalker_bandit\\stalker_bondit_zara.ogf"]="1366baf1559d",
+ ["actors\\stalker_bandit\\stalker_merc_10.ogf"]="1799ef904a1f",
+ ["actors\\stalker_bandit\\stalker_soldier_b.ogf"]="d3faa1aa3dd2",
+ ["actors\\stalker_dolg\\dark_dolg.ogf"]="1d632d47275c",
+ ["actors\\stalker_dolg\\stalker_dolg1a.ogf"]="6afe41900bfd",
+ ["actors\\stalker_dolg\\stalker_dolg1b.ogf"]="8526032246c9",
+ ["actors\\stalker_dolg\\stalker_dolg1b_2.ogf"]="debe5b897de8",
+ ["actors\\stalker_dolg\\stalker_dolg1d.ogf"]="52feacd60970",
+ ["actors\\stalker_dolg\\stalker_dolg2a.ogf"]="530ffc240244",
+ ["actors\\stalker_dolg\\stalker_dolg2a_mas3.ogf"]="a110652304cb",
+ ["actors\\stalker_dolg\\stalker_dolg2a_old.ogf"]="06438846ab96",
+ ["actors\\stalker_dolg\\stalker_dolg3b.ogf"]="35c1212b3fcc",
+ ["actors\\stalker_dolg\\stalker_dolg4nosorog.ogf"]="2e1b16191a84",
+ ["actors\\stalker_dolg\\stalker_dolg_0.ogf"]="d5097facaa97",
+ ["actors\\stalker_dolg\\stalker_dolg_1.ogf"]="34f8fe90512b",
+ ["actors\\stalker_dolg\\stalker_dolg_2.ogf"]="0e4e7ece5db8",
+ ["actors\\stalker_dolg\\stalker_dolg_2_balloon_on_helm_tactic.ogf"]="66012e99dbb5",
+ ["actors\\stalker_dolg\\stalker_dolg_2_proto.ogf"]="84873f62dec3",
+ ["actors\\stalker_dolg\\stalker_dolg_2_tactic_custom_2.ogf"]="2c9ecb7f11f3",
+ ["actors\\stalker_dolg\\stalker_dolg_2a_gp5.ogf"]="c2b265d65b16",
+ ["actors\\stalker_dolg\\stalker_dolg_3.ogf"]="9d91d9f32dc7",
+ ["actors\\stalker_dolg\\stalker_dolg_4.ogf"]="5adc54b71d75",
+ ["actors\\stalker_dolg\\stalker_dolg_4_proto.ogf"]="e026663853de",
+ ["actors\\stalker_dolg\\stalker_dolg_berill.ogf"]="ebf01cdb7e00",
+ ["actors\\stalker_dolg\\stalker_dolg_berill_2ndgen_2.ogf"]="b7f023c70961",
+ ["actors\\stalker_dolg\\stalker_dolg_berill_special_helm.ogf"]="b7d6d2c6efc0",
+ ["actors\\stalker_dolg\\stalker_dolg_exolight_dy_mask_1.ogf"]="ec5737a1aeab",
+ ["actors\\stalker_dolg\\stalker_dolg_exolight_dy_mask_2.ogf"]="218513f8f8f9",
+ ["actors\\stalker_dolg\\stalker_dolg_skat_gp21_altyn_1.ogf"]="0f62e8b235f8",
+ ["actors\\stalker_dolg\\stalker_dolg_skat_gp21_altyn_2.ogf"]="4a004d449dc2",
+ ["actors\\stalker_dolg\\stalker_dolg_veteran_gp21_custom.ogf"]="fccf44c7fefa",
+ ["actors\\stalker_dolg\\stalker_dolg_voin.ogf"]="8bf2b0d33cc8",
+ ["actors\\stalker_dolg\\stalker_dolgexo4a.ogf"]="65d647aad19c",
+ ["actors\\stalker_dolg\\stalker_dolgexo4b.ogf"]="0f755e52760e",
+ ["actors\\stalker_dolg\\stalker_dolgexo4c.ogf"]="6e6311770d46",
+ ["actors\\stalker_dolg\\stalker_dolgexo_4.ogf"]="693b92fdc64d",
+ ["actors\\stalker_ecologist\\stalker_ecolog.ogf"]="06fec7d44d57",
+ ["actors\\stalker_ecologist\\stalker_ecolog_blue.ogf"]="3767ec8af480",
+ ["actors\\stalker_ecologist\\stalker_ecolog_guard.ogf"]="96882123218a",
+ ["actors\\stalker_ecologist\\stalker_ecolog_military.ogf"]="71a9b89ee4a4",
+ ["actors\\stalker_ecologist\\stalker_ecolog_red.ogf"]="f3f9b6bc51fb",
+ ["actors\\stalker_ecologist\\stalker_ecolog_s_b_pbf_backpack.ogf"]="94c4e2627ee6",
+ ["actors\\stalker_ecologist\\stalker_ecolog_white.ogf"]="5096a156985a",
+ ["actors\\stalker_ecologist\\stalker_ecolog_yellow.ogf"]="3f8c518d3587",
+ ["actors\\stalker_ecologist\\stalker_ecologist_proto.ogf"]="56bf0bed8ef2",
+ ["actors\\stalker_freedom\\dark_free.ogf"]="9c63a1e43709",
+ ["actors\\stalker_freedom\\light_free.ogf"]="88a8185c818e",
+ ["actors\\stalker_freedom\\light_free_custom_2.ogf"]="e2ebebf27fc0",
+ ["actors\\stalker_freedom\\stalker_free_0.ogf"]="5bf114c6a814",
+ ["actors\\stalker_freedom\\stalker_freedom4nosorog.ogf"]="208ef8d11fea",
+ ["actors\\stalker_freedom\\stalker_freedom5a.ogf"]="c0159b0106fa",
+ ["actors\\stalker_freedom\\stalker_freedom_0.ogf"]="b7561746c492",
+ ["actors\\stalker_freedom\\stalker_freedom_1.ogf"]="3bc11efee6e8",
+ ["actors\\stalker_freedom\\stalker_freedom_13_custom_2.ogf"]="6422a54c1bff",
+ ["actors\\stalker_freedom\\stalker_freedom_2.ogf"]="89de985f8a80",
+ ["actors\\stalker_freedom\\stalker_freedom_2a_gp5.ogf"]="e2a15049250d",
+ ["actors\\stalker_freedom\\stalker_freedom_3.ogf"]="8371bd768e89",
+ ["actors\\stalker_freedom\\stalker_freedom_4.ogf"]="ec1af5155247",
+ ["actors\\stalker_freedom\\stalker_freedom_4_proto.ogf"]="91898ab4b1f5",
+ ["actors\\stalker_freedom\\stalker_freedom_berill_2ndgen_1.ogf"]="6c7c220a4d26",
+ ["actors\\stalker_freedom\\stalker_freedom_berill_ach7.ogf"]="b398d019e99b",
+ ["actors\\stalker_freedom\\stalker_freedom_military.ogf"]="dfbcd5942964",
+ ["actors\\stalker_freedom\\stalker_freedom_ps5m_flecktarn_6.ogf"]="18983e7a0fc2",
+ ["actors\\stalker_freedom\\stalker_freedom_skat9_fdcamo_largebackpack.ogf"]="db27d165d309",
+ ["actors\\stalker_greh\\stalker_greh_1a_face_01.ogf"]="4bf1aa67d51a",
+ ["actors\\stalker_greh\\stalker_greh_2a_mask.ogf"]="32b30e7bfa08",
+ ["actors\\stalker_greh\\stalker_greh_3c.ogf"]="c2ef56de77e0",
+ ["actors\\stalker_greh\\stalker_greh_3c_merc.ogf"]="4d366b382d25",
+ ["actors\\stalker_greh\\stalker_greh_4.ogf"]="3a045e7ea012",
+ ["actors\\stalker_hero\\stalker_hero_1.ogf"]="bcad0f243750",
+ ["actors\\stalker_hero_coc\\sviter_3.ogf"]="559e1c1f9dd6",
+ ["actors\\stalker_isg\\light_isg.ogf"]="dbe83642069d",
+ ["actors\\stalker_isg\\stalker_isg_1a_merc.ogf"]="77bca5ababcb",
+ ["actors\\stalker_isg\\stalker_isg_1b_merc.ogf"]="60c51e439527",
+ ["actors\\stalker_isg\\stalker_isg_1c_merc.ogf"]="a48ec1570d49",
+ ["actors\\stalker_isg\\stalker_isg_exoskeleton.ogf"]="bbc833c81674",
+ ["actors\\stalker_isg\\stalker_isg_merc.ogf"]="9953edb0d76c",
+ ["actors\\stalker_isg\\stalker_isg_nosorog.ogf"]="1b0b6a55a634",
+ ["actors\\stalker_isg\\stalker_isg_outfit.ogf"]="a80d9e6b0958",
+ ["actors\\stalker_isg\\stalker_isg_proto.ogf"]="353cbfc9113e",
+ ["actors\\stalker_isg\\stalker_isg_radiationsuit.ogf"]="17e24f576fc2",
+ ["actors\\stalker_isg\\stalker_isg_scientific.ogf"]="6ee7c4e9dbb7",
+ ["actors\\stalker_merc\\stalker_ki_antigas.ogf"]="d5a5cd212a33",
+ ["actors\\stalker_merc\\stalker_ki_mask.ogf"]="348d8b6d97e1",
+ ["actors\\stalker_merc\\stalker_merc2a.ogf"]="484183fe78b7",
+ ["actors\\stalker_merc\\stalker_merc2b.ogf"]="d945b41391c2",
+ ["actors\\stalker_merc\\stalker_merc2c.ogf"]="e443c6f50495",
+ ["actors\\stalker_merc\\stalker_merc4a.ogf"]="0b84052c7357",
+ ["actors\\stalker_merc\\stalker_merc4nosorog.ogf"]="92e67a54400e",
+ ["actors\\stalker_merc\\stalker_merc_2.ogf"]="c3b94d386f5d",
+ ["actors\\stalker_merc\\stalker_merc_2a_gp5.ogf"]="0cc553e1e540",
+ ["actors\\stalker_merc\\stalker_merc_4.ogf"]="b8940d41bc51",
+ ["actors\\stalker_merc\\stalker_merc_6.ogf"]="8734ededc17b",
+ ["actors\\stalker_merc\\stalker_merc_berill_specnaz.ogf"]="b0b0b3f151ba",
+ ["actors\\stalker_merc\\stalker_merc_custom_skat_lc.ogf"]="263a39da7334",
+ ["actors\\stalker_merc\\stalker_merc_exo_w_dy_mask_2.ogf"]="314af674d7c7",
+ ["actors\\stalker_merc\\stalker_merc_exolight_dy_mask_1.ogf"]="237ec6f493c8",
+ ["actors\\stalker_merc\\stalker_merc_military.ogf"]="97aa9ab9bade",
+ ["actors\\stalker_merc\\stalker_merc_ps5m_gasmask_1.ogf"]="fa504e82f5e8",
+ ["actors\\stalker_merc\\stalker_merc_ps5m_tactic_1.ogf"]="4393b49f2ffd",
+ ["actors\\stalker_merc\\stalker_merc_riot_tactical_lc_1.ogf"]="c97730745fc6",
+ ["actors\\stalker_merc\\stalker_merc_riot_tactical_lc_2.ogf"]="bffdc266d7c3",
+ ["actors\\stalker_merc\\stalker_merc_riot_tactical_lc_5.ogf"]="82c97e1eeadc",
+ ["actors\\stalker_merc\\stalker_merc_riot_tactical_lc_7.ogf"]="857dd0b3b27f",
+ ["actors\\stalker_merc\\stalker_merc_seva_skat_armour_1.ogf"]="6ffb8cae83bc",
+ ["actors\\stalker_merc\\stalker_merc_seva_skat_armour_2.ogf"]="0cfa0d6b807c",
+ ["actors\\stalker_merc\\stalker_merc_sun1.ogf"]="a5a5d8754610",
+ ["actors\\stalker_merc\\stalker_merc_sun1_merc.ogf"]="63809a2545b7",
+ ["actors\\stalker_merc\\stalker_merc_sun1_old.ogf"]="f6f685862dda",
+ ["actors\\stalker_merc\\stalker_merc_western_mask_6.ogf"]="9bab7f3f024f",
+ ["actors\\stalker_merc\\stalker_mercen2a_mask.ogf"]="0b62e0f38756",
+ ["actors\\stalker_merc\\stalker_mercenary3.ogf"]="f40d90243b94",
+ ["actors\\stalker_merc\\stalker_mercenary4.ogf"]="468bf928ff8f",
+ ["actors\\stalker_merc\\stalker_mercexo4a.ogf"]="f6346b3b08c1",
+ ["actors\\stalker_merc\\stalker_mercexo_4.ogf"]="0cd1cf631b36",
+ ["actors\\stalker_monolith\\light_mono.ogf"]="e83c6f46c9ad",
+ ["actors\\stalker_monolith\\stalker_monolith2_gp5.ogf"]="13a94b6dc931",
+ ["actors\\stalker_monolith\\stalker_monolith3a.ogf"]="eaef65ef4813",
+ ["actors\\stalker_monolith\\stalker_monolith4nosorog.ogf"]="56f78df6b9fa",
+ ["actors\\stalker_monolith\\stalker_monolith_1.ogf"]="aaa0b38d252a",
+ ["actors\\stalker_monolith\\stalker_monolith_2.ogf"]="4ca37bae1659",
+ ["actors\\stalker_monolith\\stalker_monolith_4.ogf"]="afb60b331f21",
+ ["actors\\stalker_monolith\\stalker_monolith_4_proto.ogf"]="ac11d821ba99",
+ ["actors\\stalker_monolith\\stalker_monolith_nauchni3.ogf"]="45959097ba48",
+ ["actors\\stalker_monolith\\stalker_monolith_preacher.ogf"]="a219c040fba4",
+ ["actors\\stalker_monolith\\stalker_monolith_skat_mk2.ogf"]="76267cb1f5d7",
+ ["actors\\stalker_monolith\\stalker_soldier_4_monolith.ogf"]="f34f6468f9a6",
+ ["actors\\stalker_nebo\\stalker_nebo1b_dy_mask.ogf"]="9b2a402ef6ae",
+ ["actors\\stalker_nebo\\stalker_nebo_1.ogf"]="fe08dcbc8976",
+ ["actors\\stalker_nebo\\stalker_nebo_1_proto.ogf"]="1b59eb5ea13f",
+ ["actors\\stalker_nebo\\stalker_nebo_2.ogf"]="a7b7e5f809e8",
+ ["actors\\stalker_nebo\\stalker_nebo_3.ogf"]="5a1db776d72f",
+ ["actors\\stalker_nebo\\stalker_nebo_3_steel_helm_gp5_2.ogf"]="5930d3d4b01e",
+ ["actors\\stalker_nebo\\stalker_nebo_aztec.ogf"]="c800f8f660af",
+ ["actors\\stalker_nebo\\stalker_nebo_b.ogf"]="abd931a1f98a",
+ ["actors\\stalker_nebo\\stalker_nebo_exo_1.ogf"]="8fa8b72913f5",
+ ["actors\\stalker_nebo\\stalker_nebo_exo_m150.ogf"]="d46bbc3d4852",
+ ["actors\\stalker_nebo\\stalker_nebo_exolight_gp21_1.ogf"]="6d47796365ca",
+ ["actors\\stalker_nebo\\stalker_nebo_lc_custom_1.ogf"]="735fee97df57",
+ ["actors\\stalker_nebo\\stalker_nebo_lc_custom_5.ogf"]="04bac8c692eb",
+ ["actors\\stalker_nebo\\stalker_nebo_lc_custom_6.ogf"]="ea55b4234426",
+ ["actors\\stalker_nebo\\stalker_nebo_military.ogf"]="63436b832ce3",
+ ["actors\\stalker_nebo\\stalker_nebo_r.ogf"]="43a8c9496af2",
+ ["actors\\stalker_nebo\\stalker_nebo_r2.ogf"]="f8e1ce3afafa",
+ ["actors\\stalker_nebo\\stalker_nebo_s_gp5.ogf"]="aa21c5bffc92",
+ ["actors\\stalker_nebo\\stalker_nebo_s_old.ogf"]="42d25f64f1e4",
+ ["actors\\stalker_nebo\\stalker_nebo_seva_2.ogf"]="8bc511a99263",
+ ["actors\\stalker_nebo\\stalker_nebo_seva_3.ogf"]="ce1d019fd584",
+ ["actors\\stalker_nebo\\stalker_nebo_skat_w_berill.ogf"]="28176f502e60",
+ ["actors\\stalker_nebo\\stalker_radexo4a.ogf"]="1d25b19d3773",
+ ["actors\\stalker_neutral\\light_neutral.ogf"]="2e7d4984bb78",
+ ["actors\\stalker_neutral\\st_nt_1.ogf"]="c14adb92d939",
+ ["actors\\stalker_neutral\\stalker_exo_proto.ogf"]="de9a2ee531e2",
+ ["actors\\stalker_neutral\\stalker_neutral1b.ogf"]="287a49dd8852",
+ ["actors\\stalker_neutral\\stalker_neutral2a.ogf"]="806e3fb1eefa",
+ ["actors\\stalker_neutral\\stalker_neutral2apex.ogf"]="a90dc3f33a72",
+ ["actors\\stalker_neutral\\stalker_neutral2b.ogf"]="903878ae90b3",
+ ["actors\\stalker_neutral\\stalker_neutral2c_merc.ogf"]="ea92a7b94713",
+ ["actors\\stalker_neutral\\stalker_neutral2d.ogf"]="dca7a6beed01",
+ ["actors\\stalker_neutral\\stalker_neutral2e.ogf"]="2e2ba8d92aaa",
+ ["actors\\stalker_neutral\\stalker_neutral2f_old.ogf"]="5e8cb3c315aa",
+ ["actors\\stalker_neutral\\stalker_neutral2g.ogf"]="29304b61a2ad",
+ ["actors\\stalker_neutral\\stalker_neutral2g_goggles_ghillieponcho.ogf"]="ac5009ae76e8",
+ ["actors\\stalker_neutral\\stalker_neutral3b.ogf"]="db5d43b74f19",
+ ["actors\\stalker_neutral\\stalker_neutral4a.ogf"]="9bf13e783486",
+ ["actors\\stalker_neutral\\stalker_neutral4hunter.ogf"]="7334f82e128f",
+ ["actors\\stalker_neutral\\stalker_neutral_0.ogf"]="f5e583ed302e",
+ ["actors\\stalker_neutral\\stalker_neutral_1.ogf"]="e1052a16038c",
+ ["actors\\stalker_neutral\\stalker_neutral_2.ogf"]="b01e8d9bb3eb",
+ ["actors\\stalker_neutral\\stalker_neutral_2_gp5.ogf"]="346e2ade8df2",
+ ["actors\\stalker_neutral\\stalker_neutral_3.ogf"]="3a0d7f66f0e6",
+ ["actors\\stalker_neutral\\stalker_neutral_4.ogf"]="010199e3a4b4",
+ ["actors\\stalker_neutral\\stalker_neutral_6.ogf"]="ef4ab216ea3e",
+ ["actors\\stalker_neutral\\stalker_neutral_exolight_legend_2.ogf"]="fc6d81190bac",
+ ["actors\\stalker_neutral\\stalker_neutral_nauchni2.ogf"]="5fdb82dd6779",
+ ["actors\\stalker_neutral\\stalker_neutral_nauchni4.ogf"]="47ffbaf6a2dc",
+ ["actors\\stalker_neutral\\stalker_neutral_nauchniy.ogf"]="222a078c0a96",
+ ["actors\\stalker_neutral\\stalker_neutral_sunrise_mk2_3_gp10.ogf"]="1f3c2502325c",
+ ["actors\\stalker_neutral\\stalker_neutraltbearth.ogf"]="fae5d9b0b3a3",
+ ["actors\\stalker_renegade\\stalker_renegade_1_2.ogf"]="87e381716301",
+ ["actors\\stalker_renegade\\stalker_renegade_1b_face_1.ogf"]="7caefecbef53",
+ ["actors\\stalker_renegade\\stalker_renegade_3.ogf"]="fb53e046802a",
+ ["actors\\stalker_renegade\\stalker_renegade_4a.ogf"]="258771777ac0",
+ ["actors\\stalker_soldier\\light_voen.ogf"]="ee467fbd76ba",
+ ["actors\\stalker_soldier\\stalker_military_exo.ogf"]="f5afb04bde88",
+ ["actors\\stalker_soldier\\stalker_military_exo_skat_visor.ogf"]="46a730fc2206",
+ ["actors\\stalker_soldier\\stalker_neutral_reinforced.ogf"]="abd74f6e43e5",
+ ["actors\\stalker_soldier\\stalker_soldier1e.ogf"]="f170269fef3c",
+ ["actors\\stalker_soldier\\stalker_soldier4nosorog.ogf"]="2889d1a1839b",
+ ["actors\\stalker_soldier\\stalker_soldier_3.ogf"]="07178d6e90ea",
+ ["actors\\stalker_soldier\\stalker_soldier_4.ogf"]="12ad8316bd37",
+ ["actors\\stalker_soldier\\stalker_soldier_4_skat.ogf"]="4c8a81e5cfb0",
+ ["actors\\stalker_soldier\\stalker_soldier_9_proto.ogf"]="eeb4d7db1efa",
+ ["actors\\stalker_soldier\\stalker_soldier_ssu_berill_10.ogf"]="9f6a77966d25",
+ ["actors\\stalker_soldier\\stalker_soldier_sunrise_custom_9.ogf"]="1f1051694034",
+ ["actors\\stalker_ucheniy\\stalker_nauchniy_exo.ogf"]="5e8a94c40025",
+ ["actors\\stalker_zombied\\stalker_zombied_1.ogf"]="628fdcec8553",
+}
+local rev={}
+for original,token in pairs(models) do rev[token]=original end
+local motions={
+ [5]={marker="rl_vian_check_005_v6",walk_marker="rl_vian_anywalk_005"},
+ [6]={marker="rl_vian_check_006_v6",walk_marker="rl_vian_anywalk_006"},
+ [7]={marker="rl_vian_check_007_v6",walk_marker="rl_vian_anywalk_007"},
+ [8]={marker="rl_vian_check_008_v6",walk_marker="rl_vian_anywalk_008"},
+ [9]={marker="rl_vian_check_009_v6",walk_marker="rl_vian_anywalk_009"},
+ [10]={marker="rl_vian_check_010_v6",walk_marker="rl_vian_anywalk_010"},
+ [11]={marker="rl_vian_check_011_v6",walk_marker="rl_vian_anywalk_011"},
+ [12]={marker="rl_vian_check_012_v6",walk_marker="rl_vian_anywalk_012"},
+ [13]={marker="rl_vian_check_013_v6",walk_marker="rl_vian_anywalk_013"},
+ [14]={marker="rl_vian_check_014_v6",walk_marker="rl_vian_anywalk_014"},
+ [15]={marker="rl_vian_check_015_v6",walk_marker="rl_vian_anywalk_015"},
+ [16]={marker="rl_vian_check_016_v6",walk_marker="rl_vian_anywalk_016"},
+ [17]={marker="rl_vian_check_017_v6",walk_marker="rl_vian_anywalk_017"},
+ [18]={marker="rl_vian_traversal_018",walk_marker="rl_vian_traversal_018"},
+ [19]={marker="rl_vian_check_019_v6",walk_marker="rl_vian_anywalk_019"},
+ [20]={marker="rl_vian_check_020_v6",walk_marker="rl_vian_anywalk_020"},
+ [21]={marker="rl_vian_check_021_v6",walk_marker="rl_vian_anywalk_021"},
+ [22]={marker="rl_vian_check_022_v6",walk_marker="rl_vian_anywalk_022"},
+ [23]={marker="rl_vian_check_023_v6",walk_marker="rl_vian_anywalk_023"},
+ [24]={marker="rl_vian_check_024_v6",walk_marker="rl_vian_anywalk_024"},
+ [25]={marker="rl_vian_check_025_v6",walk_marker="rl_vian_anywalk_025"},
+ [26]={marker="rl_vian_check_026_v6",walk_marker="rl_vian_anywalk_026"},
+ [27]={marker="rl_vian_check_027_v6",walk_marker="rl_vian_anywalk_027"},
+ [28]={marker="rl_vian_check_028_v6",walk_marker="rl_vian_anywalk_028"},
+ [29]={marker="rl_vian_check_029_v6",walk_marker="rl_vian_anywalk_029"},
+ [30]={marker="rl_vian_check_030_v6",walk_marker="rl_vian_anywalk_030"},
+ [31]={marker="rl_vian_check_031_v6",walk_marker="rl_vian_anywalk_031"},
+ [32]={marker="rl_vian_check_032_v6",walk_marker="rl_vian_anywalk_032"},
+ [33]={marker="rl_vian_traversal_033",walk_marker="rl_vian_traversal_033"},
+ [34]={marker="rl_vian_check_034_v6",walk_marker="rl_vian_anywalk_034"},
+ [35]={marker="rl_vian_check_035_v6",walk_marker="rl_vian_anywalk_035"},
+ [36]={marker="rl_vian_traversal_036",walk_marker="rl_vian_traversal_036"},
+ [37]={marker="rl_vian_check_037_v6",walk_marker="rl_vian_anywalk_037"},
+ [38]={marker="rl_vian_check_038_v6",walk_marker="rl_vian_anywalk_038"},
+ [39]={marker="rl_vian_check_039_v6",walk_marker="rl_vian_anywalk_039"},
+ [40]={marker="rl_vian_check_040_v6",walk_marker="rl_vian_anywalk_040"},
+ [41]={marker="rl_vian_check_041_v6",walk_marker="rl_vian_anywalk_041"},
+ [42]={marker="rl_vian_traversal_042",walk_marker="rl_vian_traversal_042"},
+ [43]={marker="rl_vian_check_043_v6",walk_marker="rl_vian_anywalk_043"},
+ [44]={marker="rl_vian_check_044_v6",walk_marker="rl_vian_anywalk_044"},
+ [45]={marker="rl_vian_check_045_v6",walk_marker="rl_vian_anywalk_045"},
+ [46]={marker="rl_vian_check_046_v6",walk_marker="rl_vian_anywalk_046"},
+ [47]={marker="rl_vian_check_047_v6",walk_marker="rl_vian_anywalk_047"},
+ [48]={marker="rl_vian_check_048_v6",walk_marker="rl_vian_anywalk_048"},
+ [49]={marker="rl_vian_traversal_049",walk_marker="rl_vian_traversal_049"},
+ [50]={marker="rl_vian_traversal_050",walk_marker="rl_vian_traversal_050"},
+ [51]={marker="rl_vian_check_051_v6",walk_marker="rl_vian_anywalk_051"},
+ [52]={marker="rl_vian_check_052_v6",walk_marker="rl_vian_anywalk_052"},
+ [53]={marker="rl_vian_check_053_v6",walk_marker="rl_vian_anywalk_053"},
+ [54]={marker="rl_vian_check_054_v6",walk_marker="rl_vian_anywalk_054"},
+ [55]={marker="rl_vian_check_055_v6",walk_marker="rl_vian_anywalk_055"},
+ [56]={marker="rl_vian_check_056_v6",walk_marker="rl_vian_anywalk_056"},
+ [57]={marker="rl_vian_traversal_057",walk_marker="rl_vian_traversal_057"},
+ [58]={marker="rl_vian_traversal_058",walk_marker="rl_vian_traversal_058"},
+ [59]={marker="rl_vian_traversal_059",walk_marker="rl_vian_traversal_059"},
+ [60]={marker="rl_vian_check_060_v6",walk_marker="rl_vian_anywalk_060"},
+ [61]={marker="rl_vian_traversal_061",walk_marker="rl_vian_traversal_061"},
+ [62]={marker="rl_vian_traversal_062",walk_marker="rl_vian_traversal_062"},
+ [63]={marker="rl_vian_check_063_v6",walk_marker="rl_vian_anywalk_063"},
+ [64]={marker="rl_vian_check_064_v6",walk_marker="rl_vian_anywalk_064"},
+ [65]={marker="rl_vian_check_065_v6",walk_marker="rl_vian_anywalk_065"},
+ [66]={marker="rl_vian_check_066_v6",walk_marker="rl_vian_anywalk_066"},
+ [67]={marker="rl_vian_check_067_v6",walk_marker="rl_vian_anywalk_067"},
+ [68]={marker="rl_vian_check_068_v6",walk_marker="rl_vian_anywalk_068"},
+ [69]={marker="rl_vian_check_069_v6",walk_marker="rl_vian_anywalk_069"},
+ [70]={marker="rl_vian_check_070_v6",walk_marker="rl_vian_anywalk_070"},
+ [71]={marker="rl_vian_check_071_v6",walk_marker="rl_vian_anywalk_071"},
+ [72]={marker="rl_vian_check_072_v6",walk_marker="rl_vian_anywalk_072"},
+ [73]={marker="rl_vian_check_073_v6",walk_marker="rl_vian_anywalk_073"},
+ [74]={marker="rl_vian_check_074_v6",walk_marker="rl_vian_anywalk_074"},
+ [75]={marker="rl_vian_traversal_075",walk_marker="rl_vian_traversal_075"},
+ [76]={marker="rl_vian_check_076_v6",walk_marker="rl_vian_anywalk_076"},
+ [77]={marker="rl_vian_check_077_v6",walk_marker="rl_vian_anywalk_077"},
+ [78]={marker="rl_vian_check_078_v6",walk_marker="rl_vian_anywalk_078"},
+ [79]={marker="rl_vian_check_079_v6",walk_marker="rl_vian_anywalk_079"},
+ [80]={marker="rl_vian_check_080_v6",walk_marker="rl_vian_anywalk_080"},
+ [81]={marker="rl_vian_check_081_v6",walk_marker="rl_vian_anywalk_081"},
+ [82]={marker="rl_vian_check_082_v6",walk_marker="rl_vian_anywalk_082"},
+ [83]={marker="rl_vian_check_083_v6",walk_marker="rl_vian_anywalk_083"},
+ [84]={marker="rl_vian_check_084_v6",walk_marker="rl_vian_anywalk_084"},
+ [85]={marker="rl_vian_check_085_v6",walk_marker="rl_vian_anywalk_085"},
+ [86]={marker="rl_vian_check_086_v6",walk_marker="rl_vian_anywalk_086"},
+ [87]={marker="rl_vian_traversal_087",walk_marker="rl_vian_traversal_087"},
+ [88]={marker="rl_vian_check_088_v6",walk_marker="rl_vian_anywalk_088"},
+ [89]={marker="rl_vian_check_089_v6",walk_marker="rl_vian_anywalk_089"},
+ [90]={marker="rl_vian_traversal_090",walk_marker="rl_vian_traversal_090"},
+ [91]={marker="rl_vian_check_091_v6",walk_marker="rl_vian_anywalk_091"},
+ [92]={marker="rl_vian_check_092_v6",walk_marker="rl_vian_anywalk_092"},
+ [93]={marker="rl_vian_check_093_v6",walk_marker="rl_vian_anywalk_093"},
+ [94]={marker="rl_vian_check_094_v6",walk_marker="rl_vian_anywalk_094"},
+ [95]={marker="rl_vian_check_095_v6",walk_marker="rl_vian_anywalk_095"},
+ [96]={marker="rl_vian_check_096_v6",walk_marker="rl_vian_anywalk_096"},
+ [97]={marker="rl_vian_check_097_v6",walk_marker="rl_vian_anywalk_097"},
+ [98]={marker="rl_vian_check_098_v6",walk_marker="rl_vian_anywalk_098"},
+ [99]={marker="rl_vian_check_099_v6",walk_marker="rl_vian_anywalk_099"},
+ [100]={marker="rl_vian_check_100_v6",walk_marker="rl_vian_anywalk_100"},
+ [101]={marker="rl_vian_check_101_v6",walk_marker="rl_vian_anywalk_101"},
+ [102]={marker="rl_vian_check_102_v6",walk_marker="rl_vian_anywalk_102"},
+ [103]={marker="rl_vian_check_103_v6",walk_marker="rl_vian_anywalk_103"},
+ [104]={marker="rl_vian_traversal_104",walk_marker="rl_vian_traversal_104"},
+ [105]={marker="rl_vian_check_105_v6",walk_marker="rl_vian_anywalk_105"},
+ [106]={marker="rl_vian_traversal_106",walk_marker="rl_vian_traversal_106"},
+ [107]={marker="rl_vian_check_107_v6",walk_marker="rl_vian_anywalk_107"},
+ [108]={marker="rl_vian_check_108_v6",walk_marker="rl_vian_anywalk_108"},
+ [109]={marker="rl_vian_check_109_v6",walk_marker="rl_vian_anywalk_109"},
+ [110]={marker="rl_vian_check_110_v6",walk_marker="rl_vian_anywalk_110"},
+ [111]={marker="rl_vian_check_111_v6",walk_marker="rl_vian_anywalk_111"},
+ [112]={marker="rl_vian_check_112_v6",walk_marker="rl_vian_anywalk_112"},
+ [113]={marker="rl_vian_check_113_v6",walk_marker="rl_vian_anywalk_113"},
+ [114]={marker="rl_vian_check_114_v6",walk_marker="rl_vian_anywalk_114"},
+ [115]={marker="rl_vian_check_115_v6",walk_marker="rl_vian_anywalk_115"},
+ [116]={marker="rl_vian_traversal_116",walk_marker="rl_vian_traversal_116"},
+ [117]={marker="rl_vian_check_117_v6",walk_marker="rl_vian_anywalk_117"},
+ [118]={marker="rl_vian_check_118_v6",walk_marker="rl_vian_anywalk_118"},
+ [119]={marker="rl_vian_check_119_v6",walk_marker="rl_vian_anywalk_119"},
+ [120]={marker="rl_vian_check_120_v6",walk_marker="rl_vian_anywalk_120"},
+ [121]={marker="rl_vian_check_121_v6",walk_marker="rl_vian_anywalk_121"},
+ [122]={marker="rl_vian_check_122_v6",walk_marker="rl_vian_anywalk_122"},
+ [123]={marker="rl_vian_traversal_123",walk_marker="rl_vian_traversal_123"},
+ [124]={marker="rl_vian_check_124_v6",walk_marker="rl_vian_anywalk_124"},
+ [125]={marker="rl_vian_check_125_v6",walk_marker="rl_vian_anywalk_125"},
+ [126]={marker="rl_vian_check_126_v6",walk_marker="rl_vian_anywalk_126"},
+ [127]={marker="rl_vian_check_127_v6",walk_marker="rl_vian_anywalk_127"},
+ [128]={marker="rl_vian_check_128_v6",walk_marker="rl_vian_anywalk_128"},
+ [129]={marker="rl_vian_check_129_v6",walk_marker="rl_vian_anywalk_129"},
+ [130]={marker="rl_vian_check_130_v6",walk_marker="rl_vian_anywalk_130"},
+ [131]={marker="rl_vian_check_131_v6",walk_marker="rl_vian_anywalk_131"},
+ [132]={marker="rl_vian_traversal_132",walk_marker="rl_vian_traversal_132"},
+ [133]={marker="rl_vian_traversal_133",walk_marker="rl_vian_traversal_133"},
+ [134]={marker="rl_vian_traversal_134",walk_marker="rl_vian_traversal_134"},
+ [135]={marker="rl_vian_check_135_v6",walk_marker="rl_vian_anywalk_135"},
+ [136]={marker="rl_vian_check_136_v6",walk_marker="rl_vian_anywalk_136"},
+ [137]={marker="rl_vian_check_137_v6",walk_marker="rl_vian_anywalk_137"},
+ [138]={marker="rl_vian_check_138_v6",walk_marker="rl_vian_anywalk_138"},
+ [139]={marker="rl_vian_check_139_v6",walk_marker="rl_vian_anywalk_139"},
+ [140]={marker="rl_vian_traversal_140",walk_marker="rl_vian_traversal_140"},
+ [141]={marker="rl_vian_traversal_141",walk_marker="rl_vian_traversal_141"},
+ [142]={marker="rl_vian_traversal_142",walk_marker="rl_vian_traversal_142"},
+ [143]={marker="rl_vian_check_143_v6",walk_marker="rl_vian_anywalk_143"},
+ [144]={marker="rl_vian_check_144_v6",walk_marker="rl_vian_anywalk_144"},
+ [145]={marker="rl_vian_traversal_145",walk_marker="rl_vian_traversal_145"},
+ [146]={marker="rl_vian_check_146_v6",walk_marker="rl_vian_anywalk_146"},
+ [147]={marker="rl_vian_check_147_v6",walk_marker="rl_vian_anywalk_147"},
+ [148]={marker="rl_vian_check_148_v6",walk_marker="rl_vian_anywalk_148"},
+ [149]={marker="rl_vian_check_149_v6",walk_marker="rl_vian_anywalk_149"},
+ [150]={marker="rl_vian_check_150_v6",walk_marker="rl_vian_anywalk_150"},
+ [151]={marker="rl_vian_check_151_v6",walk_marker="rl_vian_anywalk_151"},
+ [152]={marker="rl_vian_check_152_v6",walk_marker="rl_vian_anywalk_152"},
+ [153]={marker="rl_vian_check_153_v6",walk_marker="rl_vian_anywalk_153"},
+ [154]={marker="rl_vian_check_154_v6",walk_marker="rl_vian_anywalk_154"},
+ [155]={marker="rl_vian_check_155_v6",walk_marker="rl_vian_anywalk_155"},
+ [156]={marker="rl_vian_traversal_156",walk_marker="rl_vian_traversal_156"},
+ [157]={marker="rl_vian_check_157_v6",walk_marker="rl_vian_anywalk_157"},
+ [158]={marker="rl_vian_check_158_v6",walk_marker="rl_vian_anywalk_158"},
+ [159]={marker="rl_vian_check_159_v6",walk_marker="rl_vian_anywalk_159"},
+ [160]={marker="rl_vian_check_160_v6",walk_marker="rl_vian_anywalk_160"},
+ [161]={marker="rl_vian_traversal_161",walk_marker="rl_vian_traversal_161"},
+}
+
+local function norm(v)
+ if type(v)~="string" then return nil end
+ v=v:lower():gsub("/","\\")
+ if not v:match("%.ogf$") then v=v..".ogf" end
+ return v
+end
+local prefix="actors\\raylink_vian157_c75\\cache\\"
+function original_of(v)
+ v=norm(v);if not v then return nil end
+ local token,mode,id=v:match("^actors\\raylink_vian157_c75\\cache\\o_([0-9a-f]+)_([asw])_(%d%d%d)%.ogf$")
+ if not token then
+  token,mode,id=v:match("^actors\\raylink_vian157_c7[24]\\cache\\o_([0-9a-f]+)_([asw])_(%d%d%d)%.ogf$")
+ end
+ if not token or not motions[tonumber(id)] then return nil end
+ if not rev[token] then return nil end
+ return rev[token]
+end
+function resolve(original,id)
+ original=norm(original);local token=models[original];local d=motions[id]
+ if not token or not d or not compact[token] then return nil end
+ local key=prefix.."o_"..token
+
+ local v=key..string.format("_a_%03d.ogf",id)
+ return {variant=v,marker=d.marker,walk_variant=v,walk_marker=d.walk_marker}
+end
+
+
+local base="actors\\raylink_vian157_c75\\"
+local cache_dir=base.."cache\\"
+local fsroot="$game_meshes$"
+local remaining=nil
+local cache_limit=192*1024*1024
+local function read32(s,o)
+ local a,b,c,d=s:byte(o,o+3)
+ if not d then return nil end
+ return a+b*256+c*65536+d*16777216
+end
+local function read16(s,o)
+ local a,b=s:byte(o,o+1)
+ if not b then return nil end
+ return a+b*256
+end
+local function p32(n)
+ return string.char(n%256,math.floor(n/256)%256,math.floor(n/65536)%256,math.floor(n/16777216)%256)
+end
+local function from_file(path,limit)
+ local f=io.open(path,"rb")
+ if not f then return nil end
+ local s=f:read(limit+1)
+ f:close()
+ if not s or #s>limit then return nil end
+ return s
+end
+-- Each packet stores exact common segments once. A recipe expands to the original OMF byte for byte.
+function decode_bank(s,rig)
+ if type(s)~="string" or s:sub(1,4)~="RLD1" or #s>8*1024*1024 then return nil end
+ local n,k=read16(s,5),s:byte(7)
+ if not n or n<1 or not k or k<1 or k>8 then return nil end
+ local from,upto={},{}
+ local p=8
+ for i=1,n do
+  local len=read32(s,p)
+  if not len or len<1 or p+3+len>#s then return nil end
+  from[i]=p+4
+  upto[i]=p+3+len
+  p=p+4+len
+ end
+ for i=1,k do
+  if p+17>#s then return nil end
+  local ln,entries=read32(s,p+12),read16(s,p+16)
+  if not ln or ln<1 or ln>4*1024*1024 or not entries or entries<1 or p+17+2*entries>#s then return nil end
+  if s:sub(p,p+11)==rig then
+   local r={}
+   local total=0
+   for j=1,entries do
+    local ix=read16(s,p+18+2*(j-1))
+    if not ix or not from[ix] then return nil end
+    total=total+upto[ix]-from[ix]+1
+    if total>ln then return nil end
+    r[j]=s:sub(from[ix],upto[ix])
+   end
+   if total~=ln then return nil end
+   return table.concat(r)
+  end
+  p=p+18+2*entries
+ end
+ return nil
+end
+local crc_table=nil
+local function crc32(s)
+ if not crc_table then
+  crc_table={}
+  for i=0,255 do
+   local v=i
+   for _=1,8 do v=bit.bxor(bit.rshift(v,1),bit.band(v,1)==1 and 0xEDB88320 or 0) end
+   crc_table[i]=v
+  end
+ end
+ local c=-1
+ for i=1,#s do c=bit.bxor(bit.rshift(c,8),crc_table[bit.band(bit.bxor(c,s:byte(i)),255)]) end
+ local v=bit.bnot(c)
+ return v<0 and (v+4294967296) or v
+end
+function patch_ogf(s,stem)
+ local start=1
+ while start+7<=#s do
+  local id,len=read32(s,start),read32(s,start+4)
+  if not id or not len or start+7+len>#s then return nil end
+  local p,stop=start+8,start+7+len
+  if id==24 then
+   local refs=read32(s,p)
+   if not refs or refs>=45 or len<5 or s:byte(stop)~=0 then return nil end
+   local body=p32(refs+1)..s:sub(p+4,stop)..stem.."\0"
+   return s:sub(1,start+3)..p32(#body)..body..s:sub(stop+1)
+  elseif id==19 then
+   if len<1 or s:byte(stop)~=0 then return nil end
+   local body=s:sub(p,stop-1)..","..stem.."\0"
+   return s:sub(1,start+3)..p32(#body)..body..s:sub(stop+1)
+  end
+  start=stop+1
+ end
+ return nil
+end
+local memo_key,memo_raw=nil,nil
+local function read_original(fs,original,meta)
+ if memo_key==original then return memo_raw end
+ if not fs:exist(fsroot,original) then return nil end
+ local path=fs:update_path(fsroot,original)
+ local s=from_file(path,meta[1])
+ if not s and type(r_file_as_string)=="function" then
+  local ok,value=pcall(r_file_as_string,path)
+  if ok then s=value end
+ end
+ if type(s)~="string" or #s~=meta[1] or crc32(s)~=meta[2] then return nil end
+ memo_key,memo_raw=original,s
+ return s
+end
+-- RayLink has no registered Lua return type for FS:append_path.
+-- Use the existing $game_meshes$ alias: no BusyHands side effect.
+local function sync(fs)
+ fs:rescan_path(fsroot)
+ fs:rescan_pathes()
+end
+local function budget(fs)
+ if remaining~=nil then return remaining end
+ local fl=fs:file_list_open(fsroot,cache_dir,9)
+ if not fl then return nil end
+ local bytes=0
+ for i=0,fl:Size()-1 do
+  local name=fl:GetAt(i)
+  if type(name)=="string" and name:match("^[%w_%.%-]+$") then
+   local n=fs:file_length(fs:update_path(fsroot,cache_dir..name))
+   if type(n)=="number" and n>=0 then bytes=bytes+n end
+  end
+ end
+ fl:Free()
+ remaining=math.max(0,cache_limit-bytes)
+ return remaining
+end
+-- Batch cache publication: write all temporary files first, rescan once, then
+-- the native file_rename registers the final names. No partially written OGF
+-- is visible to the renderer. Only authenticated registry paths arrive here.
+local function publish_batch(fs,items)
+ local written={}
+ for _,item in ipairs(items) do
+  item.dest=fs:update_path(fsroot,item.relative)
+  item.temp=item.dest..".tmp"
+  local out=io.open(item.temp,"wb")
+  if not out then
+   sync(fs)
+   for _,w in ipairs(written) do fs:file_delete(w.temp) end
+   return false
+  end
+  written[#written+1]=item
+  local ok=out:write(item.data)
+  local closed=out:close()
+  if not ok or not closed then
+   sync(fs)
+   for _,w in ipairs(written) do fs:file_delete(w.temp) end
+   return false
+  end
+ end
+ sync(fs)
+ for _,item in ipairs(written) do
+  if not fs:exist(item.temp) then
+   for _,w in ipairs(written) do fs:file_delete(w.temp) end
+   return false
+  end
+ end
+ for _,item in ipairs(written) do
+  fs:file_rename(item.temp,item.dest,false)
+  local check=io.open(item.dest,"rb")
+  local size=check and check:seek("end") or nil
+  if check then check:close() end
+  if size~=#item.data or not fs:exist(fsroot,item.relative) then
+   sync(fs)
+   for _,w in ipairs(written) do fs:file_delete(w.temp) end
+   remaining=nil
+   return false
+  end
+  remaining=remaining-#item.data
+ end
+ return true
+end
+function prepare(original,id)
+ original=norm(original)
+ local rr=resolve(original,id)
+ if not rr or not getFS or not io or not io.open or not bit then return false end
+ local fs=getFS()
+ local row=compact[models[original]]
+ local stem=cache_dir.."r_"..row[3]..string.format("_a_%03d",id)
+ local bank_name=stem..".omf"
+ local bank_ok=not not fs:exist(fsroot,bank_name)
+ local mesh_ok=not not fs:exist(fsroot,rr.variant)
+ if bank_ok and mesh_ok then return true end
+ local ceiling=budget(fs)
+ if not ceiling then return false end
+ local bank,mesh
+ if not bank_ok then
+  local packet=base..string.format("data\\e_%03d.omf",id)
+  local s=from_file(fs:update_path(fsroot,packet),8*1024*1024)
+  bank=decode_bank(s,row[3])
+  if not bank then return false end
+ end
+ if not mesh_ok then
+  local s=read_original(fs,original,row)
+  if not s then return false end
+  mesh=patch_ogf(s,stem)
+  if not mesh then return false end
+ end
+ if ceiling<(bank and #bank or 0)+(mesh and #mesh or 0) then return false end
+ local items={}
+ if bank then items[#items+1]={relative=bank_name,data=bank} end
+ if mesh then items[#items+1]={relative=rr.variant,data=mesh} end
+ return publish_batch(fs,items)
+end

@@ -1,0 +1,204 @@
+-- RayLink VI Emotes, render-only props. No entities, physics or save writes.
+-- Original procedural models. #33 Office Chariot; #64 Doot Doot 6/7 requested
+-- by the user. Both kinds rendered independently on every participating peer.
+local BASE="actors\\raylink_vian_props\\"
+local DEFINITIONS={
+    [33]={{model=BASE.."office_chair",key="chair"}},
+    [120]={{model=BASE.."hoop_master",key="hoop"}},
+    [121]={{model=BASE.."sad_trombone",key="trombone"}},
+    [132]={{model=BASE.."mustard_rocket",key="mustard"}},
+    [64]={{model=BASE.."digit_6",key="6",bone="bip01_l_hand"},
+          {model=BASE.."digit_7",key="7",bone="bip01_r_hand"}}
+}
+local PREFIX="rl_vian_prop_"
+local entries={}
+local function safe(f,...)
+    if type(f)~="function" then return nil end
+    local ok,a=pcall(f,...)
+    if ok then return a end
+end
+local function obj(o,k,...)
+    if not o then return nil end
+    local args={n=select("#",...),...}
+    return safe(function() return o[k](o,unpack(args,1,args.n)) end)
+end
+local function finite(n) return type(n)=="number" and n==n and math.abs(n)<1000000 end
+local function vec(v) return v and finite(v.x) and finite(v.y) and finite(v.z) end
+local function clamp(n,a,b) return math.max(a,math.min(b,n)) end
+local function mapname() return level and safe(level.name) end
+local function token_ok(t)
+    return type(t)=="string" and (t=="local" or t:match("^remote:%d+$")~=nil) and #t<32
+end
+local function asset_exists(model)
+    if type(getFS)~="function" then return false end
+    local f=safe(getFS)
+    local e=obj(f,"exist","$game_meshes$",model..".ogf")
+    return e~=nil and e~=false
+end
+local function log(s)
+    if type(printf)=="function" then printf("[RayLinkEmoteProps] %s",s) end
+end
+local function heading(a,fallback)
+    local front=obj(a,"direction")
+    if vec(front) and front.x*front.x+front.z*front.z>.001 then
+        return math.atan2(-front.x,front.z)
+    end
+    return fallback or 0
+end
+local function chair_pose(a,s)
+    local p=obj(a,"position")
+    if not vec(p) then return nil end
+    local l=obj(a,"bone_position","bip01_l_thigh",false)
+    local r=obj(a,"bone_position","bip01_r_thigh",false)
+    local h=heading(a,s.heading)
+    local mx,mz=p.x,p.z
+    local hip_y=1
+    if vec(l) and vec(r) then
+        local y=(l.y+r.y)/2-p.y
+        local rx,rz=(r.x-l.x),(r.z-l.z)
+        if math.abs(y)<2 and rx*rx+rz*rz>.0025 then
+            hip_y=y
+            if y<.79 then
+                h=math.atan2(rz,rx)
+                mx=p.x+clamp((l.x+r.x)/2-p.x,-.28,.28)
+                mz=p.z+clamp((l.z+r.z)/2-p.z,-.28,.28)
+            end
+        end
+    end
+    if not finite(h) then h=0 end
+    s.heading=h
+    local now=safe(time_global) or s.stamp+16
+    local dt=math.max(0,math.min(100,now-s.stamp))
+    s.stamp=now
+    if hip_y<.79 and hip_y>.20 then
+        -- Seat top 0.5185m, keep casters above ground while adapting to hips.
+        local target=clamp((hip_y-.075)/.5185,.50,1.05)
+        local alpha=1-math.exp(-dt/110)
+        s.sy=s.sy+(target-s.sy)*alpha
+    end
+    local fx,fz=-math.sin(h),math.cos(h)
+    -- Our own chair faces -Z, seat center z=-.026m; rotate to actor.
+    return mx-fx*.023,p.y+.002,mz-fz*.023,math.deg(h)+180,.90,s.sy,.90
+end
+local function digit_pose(a,s,def)
+    local p=obj(a,"position")
+    local w=obj(a,"bone_position",def.bone,false)
+    if not vec(p) or not vec(w) or (w.x-p.x)^2+(w.y-p.y)^2+(w.z-p.z)^2>9 then return nil end
+    local h=heading(a,s.heading)
+    -- Keep both digits upright and readable to observers facing the actor.
+    -- Float just above each actual wrist; numbers are original 3-D meshes.
+    s.heading=h
+    local fx,fz=-math.sin(h),math.cos(h)
+    return w.x+fx*.045,w.y+.225,w.z+fz*.045,math.deg(h)+180,1,1,1
+end
+
+local function bone(a,name,p)
+    local w=obj(a,"bone_position",name,false)
+    if not vec(w) or (w.x-p.x)^2+(w.y-p.y)^2+(w.z-p.z)^2>9 then return nil end
+    return w
+end
+local function mounted_pose(a,s)
+    local p=obj(a,"position")
+    if not vec(p) then return nil end
+    local h=heading(a,s.heading);s.heading=h
+    local l=bone(a,"bip01_l_thigh",p)
+    local r=bone(a,"bip01_r_thigh",p)
+    local x,y,z=p.x,p.y+.31,p.z
+    if l and r then
+        x=(l.x+r.x)*.5
+        y=p.y+clamp((l.y+r.y)*.5-p.y-.245,.26,.83)
+        z=(l.z+r.z)*.5
+        local dx,dz=r.x-l.x,r.z-l.z
+        if dx*dx+dz*dz>.003 then
+            local q=math.atan2(dz,dx)
+            if math.cos(q-h)>0 then h=q end
+        end
+    end
+    return x,y,z,math.deg(h),1,1,1
+end
+local function hoop_pose(a,s)
+    local p=obj(a,"position")
+    if not vec(p) then return nil end
+    local w=bone(a,"bip01_pelvis",p) or {x=p.x,y=p.y+.94,z=p.z}
+    local t=((safe(time_global) or s.stamp)-s.stamp)*.009
+    return w.x+.10*math.cos(t),w.y+.075,w.z+.10*math.sin(t),
+        math.deg(t%6.283),1,1,1,10*math.sin(t),8*math.cos(t)
+end
+local function trombone_pose(a,s)
+    local p=obj(a,"position")
+    if not vec(p) then return nil end
+    local l=bone(a,"bip01_l_hand",p)
+    local r=bone(a,"bip01_r_hand",p)
+    local h=heading(a,s.heading);s.heading=h
+    local fx,fz=-math.sin(h),math.cos(h)
+    local dx,dy,dz=fx,0,fz
+    if l and r then
+        local vx,vy,vz=r.x-l.x,r.y-l.y,r.z-l.z
+        local q=math.sqrt(vx*vx+vz*vz)
+        if q>.11 and (vx*fx+vz*fz)>.065 then
+            dx,dy,dz=vx/q,clamp(vy/q,-.9,.9),vz/q
+        end
+    end
+    l=l or {x=p.x+fx*.30,y=p.y+1.35,z=p.z+fz*.30}
+    return l.x+dx*.02,l.y+.045,l.z+dz*.02,math.deg(math.atan2(-dx,dz)),1,1,1,
+        math.deg(math.atan2(-dy,1)),0
+end
+
+function stop(token)
+    local s=entries[token]
+    if not s then return false end
+    entries[token]=nil
+    if level and mapname()==s.map and type(level.remove_attachment)=="function" then
+        for _,def in ipairs(s.defs) do safe(level.remove_attachment,s.prefix..def.key) end
+    end
+    return true
+end
+function clear()
+    local tokens={}
+    for token in pairs(entries) do tokens[#tokens+1]=token end
+    for _,token in ipairs(tokens) do stop(token) end
+end
+function update(token,a)
+    local s=entries[token]
+    if not s then return false end
+    if not level or mapname()~=s.map or not a or obj(a,"id")~=s.actor_id or obj(a,"alive")~=true then
+        stop(token);return false
+    end
+    for _,def in ipairs(s.defs) do
+        local x,y,z,yaw,sx,sy,sz,pitch,roll
+        if s.id==33 then x,y,z,yaw,sx,sy,sz=chair_pose(a,s)
+        elseif def.key=="mustard" then x,y,z,yaw,sx,sy,sz=mounted_pose(a,s)
+        elseif def.key=="trombone" then x,y,z,yaw,sx,sy,sz,pitch,roll=trombone_pose(a,s)
+        elseif def.key=="hoop" then x,y,z,yaw,sx,sy,sz,pitch,roll=hoop_pose(a,s)
+        else x,y,z,yaw,sx,sy,sz=digit_pose(a,s,def) end
+        if not x then stop(token);return false end
+        local att=safe(level.get_attachment,s.prefix..def.key)
+        if not att then stop(token);return false end
+        local ok=pcall(function()
+            att:set_position(x,y,z);att:set_rotation(yaw,pitch or 0,roll or 0);att:set_scale(sx,sy,sz)
+        end)
+        if not ok then stop(token);return false end
+    end
+    return true
+end
+function start(token,id,a)
+    if not token_ok(token) then return false end
+    stop(token)
+    local defs=DEFINITIONS[id]
+    if not defs or not a or obj(a,"alive")~=true then return false end
+    if not level or type(level.add_attachment)~="function"
+        or type(level.get_attachment)~="function" or type(level.remove_attachment)~="function" then return false end
+    for _,def in ipairs(defs) do
+        if not asset_exists(def.model) then log("Missing prop model: "..def.model);return false end
+    end
+    local map=mapname();local idv=obj(a,"id")
+    if map==nil or idv==nil or not vec(obj(a,"position")) then return false end
+    local prefix=PREFIX..token:gsub(":","_").."_"
+    entries[token]={prefix=prefix,actor_id=idv,map=map,id=id,defs=defs,heading=0,sy=.68,stamp=safe(time_global) or 0}
+    for _,def in ipairs(defs) do
+        if not safe(level.add_attachment,prefix..def.key,def.model) then stop(token);return false end
+    end
+    if not update(token,a) then return false end
+    log("Started prop #"..id.." for "..token)
+    return true
+end
