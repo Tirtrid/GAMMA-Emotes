@@ -28,6 +28,8 @@ No DLL injection, executable modifications or additional launcher required.
 4. Open RayLink, press **Build Stand**, and launch the game.
 
 > All co-op players must use the same release, compatible GAMMA and RayLink builds, and matching mod lists.
+>
+> The reconstructed emote visual cache is local to each player; it does not need to be transferred or matched. The actual mod scripts and animation packets still must match.
 
 ## Controls
 

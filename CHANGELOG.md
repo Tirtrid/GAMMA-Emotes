@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1
+- Fix reconnects after players have generated different local emote caches.
+- Use RayLink content declarations limited to the generated visual cache paths; required scripts and animation packets remain checked.
+- Install through MO2 and rebuild the stand on both machines.
+
 ## 1.0.0
 - First public release of the native GAMMA/RayLink adaptation.
 - 157 dances, 209 compatible stock visuals and five animation families.
